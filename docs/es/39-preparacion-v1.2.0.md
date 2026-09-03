@@ -1,8 +1,21 @@
 # Preparación v1.2.0
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Proyecto</strong> Material del repositorio: roadmap, lanzamientos y auditorías. No es documentación de producto.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Propósito
 
-Esta página registra la barra mínima para la siguiente minor release.
+**Registro histórico. No es la lista a seguir.**
+
+Esta era la barra mínima para la versión `v1.2.0`, que salió hace mucho: el
+proyecto va por 2.5.0. Se conserva para poder consultar con qué criterio se
+publicó aquella versión.
+
+La lista viva, la que se sigue antes de publicar cualquier versión, es la
+[guía 09](./09-release-checklist.md).
 
 ## Flujo de preparación del release
 

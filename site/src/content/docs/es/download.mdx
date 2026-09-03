@@ -1,0 +1,206 @@
+---
+title: Abrir el builder
+description: El tablero visual de SDD en tu navegador con un comando, o como app de escritorio si prefieres una ventana propia.
+---
+
+import { Aside, Card, CardGrid, LinkButton, Tabs, TabItem } from '@astrojs/starlight/components';
+
+El **builder** es el tablero visual de tus specs. Hay dos formas de abrirlo, y las dos corren
+enteras en tu máquina: el mismo lienzo, el mismo servidor y el mismo endpoint MCP.
+
+## La forma recomendada: en tu navegador
+
+Desde la carpeta principal de tu proyecto, en una terminal:
+
+```bash
+npx @juanklagos/sdd-mcp@latest --http
+```
+
+Eso es todo. Se abre el builder, y con él el servidor al que conectas tu agente.
+
+**Por qué esta primero:**
+
+- **No descargas nada.** `npx` trae la versión publicada en el momento, así que siempre abres la
+  última sin actualizar a mano.
+- **Ningún aviso del sistema.** No hay archivo que autorizar, porque no hay archivo.
+- **Es la ruta que más se usa y la que antes recibe correcciones**, al no depender de empaquetar
+  y publicar un binario por sistema operativo.
+
+Lo único que pide: **tener Node instalado**. Compruébalo con `node --version`; si responde un
+número, ya está.
+
+<Aside type="tip" title="Para dejarlo abierto mientras trabajas">
+El comando ocupa esa terminal mientras el builder está en marcha. Abre otra pestaña para tus
+comandos, o cierra con `Ctrl+C` cuando termines.
+</Aside>
+
+## Si prefieres una ventana propia: SDD Desk
+
+**SDD Desk** es exactamente el mismo builder empaquetado como app de escritorio: ícono propio,
+sin terminal, y con Node adentro — útil si no lo tienes instalado o si no quieres dejar una
+terminal abierta.
+
+A cambio, macOS y Windows **te pedirán autorizarla la primera vez**, con un aviso que suena
+alarmante. Son tres clics, una sola vez, y aquí abajo está el paso a paso.
+
+<Aside type="caution" title="Si nunca has autorizado una app a mano, quédate con el navegador">
+La app de escritorio no está firmada con un certificado de Apple ni de Microsoft, así que tu
+sistema mostrará un aviso al abrirla y te sugerirá mover el archivo a la papelera. No es que la
+descarga esté rota — [aquí está qué significa](#por-qué-aparece-ese-aviso) — pero si esa
+frase te pone nervioso, el comando de arriba hace exactamente lo mismo sin pedirte nada.
+</Aside>
+
+## Descargar
+
+<CardGrid>
+  <Card title="macOS · Apple Silicon" icon="apple">
+    M1 en adelante.
+
+    <LinkButton href="https://github.com/juanklagos/spec-driven-development-template/releases/download/desk-latest/SDD-Desk-mac-arm64.dmg" icon="down-caret">Descargar .dmg</LinkButton>
+  </Card>
+  <Card title="macOS · Intel" icon="apple">
+    Macs anteriores a 2021.
+
+    <LinkButton href="https://github.com/juanklagos/spec-driven-development-template/releases/download/desk-latest/SDD-Desk-mac-x64.dmg" icon="down-caret">Descargar .dmg</LinkButton>
+  </Card>
+  <Card title="Windows" icon="seti:windows">
+    Instalador, 64 bits.
+
+    <LinkButton href="https://github.com/juanklagos/spec-driven-development-template/releases/download/desk-latest/SDD-Desk-windows-setup.exe" icon="down-caret">Descargar .exe</LinkButton>
+  </Card>
+  <Card title="Linux" icon="linux">
+    AppImage — sin instalación.
+
+    <LinkButton href="https://github.com/juanklagos/spec-driven-development-template/releases/download/desk-latest/SDD-Desk-linux.AppImage" icon="down-caret">Descargar AppImage</LinkButton>
+  </Card>
+</CardGrid>
+
+Todas las versiones, con su número y sus cambios, están en la
+[página de releases](https://github.com/juanklagos/spec-driven-development-template/releases).
+
+## Por qué aparece ese aviso
+
+Firmar un programa y publicarlo con licencia abierta son dos cosas distintas, y es fácil
+confundirlas.
+
+**La licencia dice qué puedes hacer con el código.** SDD Desk es MIT: puedes usarlo, leerlo,
+modificarlo, redistribuirlo y venderlo. El código está entero en el repositorio, incluido el
+que construye estas descargas.
+
+**La firma dice quién armó el archivo que descargaste.** macOS y Windows no leen licencias:
+comprueban si un certificado de pago acredita la identidad de quien firmó el binario. Un `.dmg`
+MIT sin firmar y uno propietario sin firmar reciben exactamente el mismo aviso.
+
+Así que el aviso **no dice** que la app esté rota, ni que sea peligrosa, ni que tu sistema haya
+detectado algo. Dice, literalmente, que el sistema no puede verificar quién la publicó. Que sea
+correcto sortearlo depende de si confías en la fuente, y para eso está el código a la vista.
+
+**Y no está firmada por decisión, no por olvido.** Apple cobra 99 USD al año por el certificado
+que quita el aviso, sin excepción para proyectos abiertos. El proyecto lo mantiene una sola
+persona y prefirió no atar la herramienta a una cuota anual: el builder en el navegador ya
+cubre sin fricción a quien no quiera lidiar con esto, y el código está ahí para compilarlo.
+
+Windows sí tiene una vía gratuita para licencias aprobadas por OSI, que MIT cumple, y está
+pendiente de solicitar. Linux no pide firma de nada.
+
+## Abrirla la primera vez
+
+<Tabs syncKey="os">
+  <TabItem label="macOS" icon="apple">
+    Abre el `.dmg` y arrastra **SDD Desk** a Aplicaciones. Al abrirla por primera vez, macOS
+    dirá que *"no pudo verificar que no contenga software malicioso"*: eso es lo que dice de
+    cualquier app sin notarizar. Solo hay que autorizarla una vez.
+
+    **En macOS 15 (Sequoia) o posterior** — incluido macOS 26:
+
+    1. Intenta abrirla con doble clic. Saldrá el aviso; pulsa **Listo**, no "Mover al basurero".
+    2. Ve a **Ajustes del Sistema → Privacidad y Seguridad** y baja hasta *Seguridad*.
+    3. Verás que SDD Desk fue bloqueada: pulsa **Abrir de todos modos** y confirma con tu
+       contraseña.
+
+    Apple [quitó el atajo de clic derecho → Abrir](https://appleinsider.com/articles/24/08/06/apple-removes-control-click-option-for-skipping-gatekeeper-in-macos-sequoia)
+    en Sequoia, así que en estas versiones ese camino ya no existe.
+
+    **En macOS 14 (Sonoma) o anterior:** clic derecho sobre la app → **Abrir**, y confirmar.
+
+    En cualquier versión, una sola orden hace lo mismo — úsala solo sobre descargas en las que
+    confíes, porque quita la comprobación que macOS acaba de hacer por ti:
+
+    ```bash
+    xattr -dr com.apple.quarantine "/Applications/SDD Desk.app"
+    ```
+
+    <Aside type="danger" title="Si dice «está dañado y no puede abrirse»">
+    Eso **no** es el aviso normal, y no significa que la descarga viniera mal. Fue un fallo de
+    empaquetado en la versión 0.1.1: el bundle salió sin un sello de firma válido, y Apple
+    Silicon rechaza eso de plano en vez de pedir confirmación. Está arreglado desde la 0.1.2 —
+    vuelve a descargar y no volverá a pasar. Si prefieres rescatar la copia que ya bajaste:
+
+    ```bash
+    xattr -dr com.apple.quarantine "/Applications/SDD Desk.app"
+    codesign --force --deep --sign - "/Applications/SDD Desk.app"
+    ```
+    </Aside>
+
+  </TabItem>
+  <TabItem label="Windows" icon="seti:windows">
+    SmartScreen mostrará "Windows protegió tu PC". Haz clic en **Más información** y luego en
+    **Ejecutar de todas formas**. El aviso sale porque el instalador no está firmado, y seguirá
+    saliendo hasta que el proyecto tenga certificado.
+  </TabItem>
+  <TabItem label="Linux" icon="linux">
+    Dale permiso de ejecución y ábrela:
+
+    ```bash
+    chmod +x SDD-Desk-linux.AppImage
+    ./SDD-Desk-linux.AppImage
+    ```
+
+    Al lado se publica un `.deb` para Debian y Ubuntu. No hay Flatpak: Flathub prohíbe el
+    código asistido por IA desde el 2026-05-29.
+  </TabItem>
+</Tabs>
+
+## Compilarla tú mismo
+
+La app es MIT, como todo el proyecto. Un binario que compilas en tu máquina no viene de
+internet, así que ningún sistema lo pone en cuarentena y no verás ningún aviso:
+
+```bash
+git clone https://github.com/juanklagos/spec-driven-development-template.git
+cd spec-driven-development-template && npm ci && npm run build
+cd builder && npm ci && npm run build && cd ../desk
+npm install && npm run dist
+```
+
+El resultado queda en `desk/release/`. Necesita Node solo para compilar; la app resultante no.
+
+## Qué pasa cuando la abres
+
+1. Te pide la carpeta de tu proyecto — una que tenga `specs/` o el sidecar `spec/`. ¿No tienes
+   ninguna? Créala con `npx @juanklagos/create-sdd-project@latest .`
+2. Se abre el lienzo sobre ese proyecto. Tus archivos en disco siguen siendo la fuente de
+   verdad; la app no los copia a ningún lado.
+3. Recuerda la carpeta. **Archivo → Abrir proyecto…** cambia a otra sin reiniciar.
+
+## Conectar un agente
+
+Mientras está abierta, la app **es** el servidor MCP de tu proyecto. En
+**Archivo → Conectar un agente…** ves la URL y un fragmento listo para copiar:
+
+```json
+{ "mcpServers": { "sdd": { "url": "http://127.0.0.1:3334/mcp" } } }
+```
+
+El puerto es el que la app realmente tomó — se corre al siguiente libre si 3334 está ocupado,
+y por eso el diálogo te enseña el número real en vez de que lo supongas.
+
+Todo lo que tu agente escriba por ese endpoint aparece en la ventana al instante, sin recargar.
+
+## Qué no hace
+
+Corre entera en tu máquina. No hay cuenta, ni sincronización, ni un servidor nuestro de por
+medio — la app abre un puerto en `127.0.0.1` que nada fuera de tu computadora alcanza.
+
+Y no es la única forma de abrir el builder ni la principal: `npx @juanklagos/sdd-mcp@latest
+--http` abre el mismo lienzo en tu navegador, sin descargar nada y sin ningún aviso.

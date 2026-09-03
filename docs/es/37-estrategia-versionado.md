@@ -1,8 +1,14 @@
 # Estrategia de versionado
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Referencia</strong> Datos para consultar mientras trabajas. No está pensada para leerse entera.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Propósito
 
-Este documento define cómo debe funcionar el versionado entre el framework y sus paquetes internos.
+Cómo se versionan el framework y sus paquetes internos, y por qué van siempre al mismo número.
 
 ## Mapa de alineación de versiones
 
@@ -18,9 +24,9 @@ flowchart LR
 - `@juanklagos/sdd-core` y `@juanklagos/sdd-mcp` deben mantenerse alineados con la release minor del repositorio
 
 Alineación actual:
-- framework: `1.6.1`
-- `@juanklagos/sdd-core`: `1.6.1`
-- `@juanklagos/sdd-mcp`: `1.6.1`
+- framework: `2.6.0`
+- `@juanklagos/sdd-core`: `2.6.0`
+- `@juanklagos/sdd-mcp`: `2.6.0`
 
 ## Política práctica de releases
 
@@ -51,6 +57,6 @@ Usa releases major para:
 
 ## Regla para paquetes
 
-- los paquetes internos permanecen `private` hasta que exista un flujo deliberado de publicación
-- mientras sean privados, mantén sus versiones alineadas con la release del framework para evitar confusión
-- si luego se publican, conserva semver y maneja changelogs por paquete
+- los paquetes están publicados en npm: `@juanklagos/sdd-core`, `@juanklagos/sdd-mcp` y `@juanklagos/create-sdd-project`
+- sus versiones siguen la release del framework (un solo número para todo el repositorio), así `npx @juanklagos/create-sdd-project` siempre coincide con el flujo documentado
+- conserva semver y registra cada cambio visible en los paquetes en el `CHANGELOG.md` del repositorio

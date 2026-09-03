@@ -1,6 +1,6 @@
 {
   "name": "@juanklagos/sdd-core",
-  "version": "1.6.1",
+  "version": "2.8.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,11 +13,18 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build:framework-payload": "node ../../scripts/build-framework-payload.mjs",
+    "prepack": "npm run build:framework-payload",
     "prepublishOnly": "npm run build"
   },
   "description": "Typed core operations for Spec-Driven Development: workspaces, specs, validation, gate, consent, status and logbook. Bilingual EN/ES.",
   "files": [
-    "dist"
+    "dist",
+    "framework",
+    "LICENSE",
+    "NOTICE",
+    "TEMPLATE-OUTPUT.md"
   ],
   "repository": {
     "type": "git",
@@ -30,8 +37,8 @@
     "specs",
     "workflow"
   ],
-  "author": "Juan Klagos",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Juan Carlos Alvarez Lagos",
+  "license": "MIT",
   "engines": {
     "node": ">=18"
   },

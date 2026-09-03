@@ -1,10 +1,24 @@
 # 🚀 Guía rápida para no programadores
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Tutorial</strong> Una lección guiada. Síguela de principio a fin y habrás construido algo.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## 🌍 Par de idioma / Language pair
 
 - Español: **13-guia-rapida-no-programadores.md**
 - English: [../en/13-quick-guide-non-programmers.md](../en/13-quick-guide-non-programmers.md)
 
+
+
+> [!IMPORTANT]
+> **¿Dónde están estos scripts?** Depende de cómo instalaste SDD:
+> - Si añadiste la carpeta `spec/` a un proyecto que ya tenías (lo normal), van con `spec/` delante: `./spec/scripts/new-spec.sh …`
+> - Si creaste el proyecto desde cero con la plantilla, van tal cual: `./scripts/new-spec.sh …`
+>
+> Ejecútalos desde la carpeta principal de tu proyecto, en una terminal.
 
 ## 🗣️ Prompt amigable (copiar y pegar)
 
@@ -16,7 +30,7 @@ Guíame por nivel y no omitas especificación, plan, tareas, bitácora y validac
 
 
 Para quién es:
-- Para empezar en SDD con pasos claros y sin sobrecarga técnica.
+- Para quien arranca en SDD y no quiere pelearse con nada técnico todavía.
 
 ## Objetivo
 Completar un ciclo limpio:
@@ -83,20 +97,3 @@ Lista brechas y correcciones exactas antes de implementar.
 
 ## Próximo paso
 - [docs/es/14-guia-intermedia.md](./14-guia-intermedia.md)
-
-## 💡 Tips rápidos
-
-- Empieza con una descripción corta del proyecto en lenguaje simple.
-- Pide a la IA confirmar la spec activa antes de programar.
-- Cierra cada sesión con validación y próximo paso claro.
-
-## 📊 Flujo visual
-
-```mermaid
-flowchart LR
-  A["Idea del proyecto"] --> B["Spec aprobada"]
-  B --> C["Plan alineado"]
-  C --> D["Tareas priorizadas"]
-  D --> E["Implementación"]
-  E --> F["Validación + Bitácora"]
-```

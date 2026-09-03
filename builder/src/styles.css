@@ -1,244 +1,214 @@
-/* SDD Builder — plain modern CSS, light/dark via prefers-color-scheme. */
+/* SDD Builder — Tailwind v4 + shadcn/ui theme (spec 010, R4 → spec 030 "2a
+   Terminal claro"). Light/dark follows the system preference (no toggle), same
+   as React Flow's colorMode="system". The 🌱 green stays the primary accent.
+
+   Spec 030: state colors DROP in lightness in light mode (the background got
+   lighter and 4.5:1 must hold) and RISE in dark mode. Shadows are one layer:
+   the old two-layer card shadow produced a grey haze with 29 cards on screen. */
+
+@import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
   color-scheme: light dark;
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --text: #17202b;
-  --muted: #5d6b7c;
-  --border: #dbe1e8;
-  --accent: #16a34a;
-  --accent-soft: rgba(22, 163, 74, 0.14);
-  --amber: #ca8a04;
-  --amber-soft: rgba(202, 138, 4, 0.14);
-  --blue: #2563eb;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.12);
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.08);
-  --shadow-strong: 0 8px 30px rgba(15, 23, 42, 0.22);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 0.5rem;
+
+  /* Superficies */
+  --background: oklch(0.978 0.003 260);
+  --foreground: oklch(0.26 0.015 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.015 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.015 258);
+  --muted: oklch(0.972 0.003 260);
+  --muted-foreground: oklch(0.58 0.015 258);
+  --secondary: oklch(0.965 0.004 260);
+  --secondary-foreground: oklch(0.26 0.015 258);
+  --accent: oklch(0.965 0.004 260);
+  --accent-foreground: oklch(0.26 0.015 258);
+  --border: oklch(0.905 0.007 258);
+  --input: oklch(0.905 0.007 258);
+
+  /* Franja de chrome: un paso bajo --card, uno sobre --background */
+  --chrome: oklch(0.975 0.003 260);
+  /* Hairline interno (filas de tarea, listas) */
+  --hairline: oklch(0.945 0.006 258);
+  /* Texto de lista y deshabilitado */
+  --list-foreground: oklch(0.45 0.015 258);
+  --disabled-foreground: oklch(0.72 0.015 258);
+
+  /* Estado */
+  --primary: oklch(0.5 0.15 149);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-strong: oklch(0.45 0.13 149); /* specs "hecha" */
+  --primary-text: oklch(0.4 0.13 149);
+  --ring: oklch(0.5 0.15 149);
+  --amber: oklch(0.6 0.13 72);
+  --amber-text: oklch(0.48 0.12 72);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --destructive-text: oklch(0.48 0.19 27);
+  --epic: oklch(0.52 0.15 300);
+  --blue: oklch(0.5 0.16 250);
+  --gray-edge: oklch(0.62 0.015 258);
+
+  /* Suaves: 8% para superficies grandes, 12% para chips */
+  --primary-soft: oklch(0.5 0.15 149 / 8%);
+  --primary-chip: oklch(0.5 0.15 149 / 12%);
+  --amber-soft: oklch(0.6 0.13 72 / 8%);
+  --amber-chip: oklch(0.6 0.13 72 / 12%);
+  --danger-soft: oklch(0.55 0.2 27 / 8%);
+  --blue-soft: oklch(0.5 0.16 250 / 10%);
+
+  /* Rejilla de puntos del grafo */
+  --dot-grid: oklch(0.885 0.008 258);
+
+  /* Sombras: una sola capa */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-chip: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 1px 2px rgb(15 23 42 / 0.08);
+  --shadow-drawer: -8px 0 24px rgb(15 23 42 / 0.06);
+  --shadow-modal: 0 20px 60px rgb(15 23 42 / 0.3);
+  --shadow-palette: 0 24px 64px rgb(15 23 42 / 0.32);
+  --shadow-tour: 0 12px 40px rgb(15 23 42 / 0.28);
+  --shadow-strong: var(--shadow-modal);
 }
 
+/* Oscuro derivado de la variante 1a del mismo sistema (handoff spec 030). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1116;
-    --surface: #181c23;
-    --surface-2: #10141a;
-    --text: #e6e9ee;
-    --muted: #93a1b3;
-    --border: #2a313c;
-    --accent: #22c55e;
-    --accent-soft: rgba(34, 197, 94, 0.16);
-    --amber: #eab308;
-    --amber-soft: rgba(234, 179, 8, 0.16);
-    --blue: #60a5fa;
-    --danger: #f87171;
-    --danger-soft: rgba(248, 113, 113, 0.14);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
-    --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.55);
+    --background: oklch(0.175 0.012 260);
+    --foreground: oklch(0.93 0.006 260);
+    --card: oklch(0.225 0.012 260);
+    --card-foreground: oklch(0.93 0.006 260);
+    --popover: oklch(0.235 0.012 260);
+    --popover-foreground: oklch(0.93 0.006 260);
+    --muted: oklch(0.2 0.012 260);
+    --muted-foreground: oklch(0.62 0.012 260);
+    --secondary: oklch(0.28 0.014 260);
+    --secondary-foreground: oklch(0.93 0.006 260);
+    --accent: oklch(0.28 0.014 260);
+    --accent-foreground: oklch(0.93 0.006 260);
+    --border: oklch(0.28 0.014 260);
+    --input: oklch(0.3 0.014 260);
+
+    --chrome: oklch(0.2 0.012 260);
+    --hairline: oklch(0.26 0.014 260);
+    --list-foreground: oklch(0.68 0.012 260);
+    --disabled-foreground: oklch(0.5 0.012 260);
+
+    --primary: oklch(0.74 0.17 150);
+    --primary-foreground: oklch(0.2 0.03 150);
+    --primary-strong: oklch(0.78 0.17 150);
+    --primary-text: oklch(0.82 0.15 150);
+    --ring: oklch(0.74 0.17 150);
+    --amber: oklch(0.8 0.13 82);
+    --amber-text: oklch(0.84 0.13 82);
+    --destructive: oklch(0.62 0.2 25);
+    --destructive-foreground: oklch(0.99 0 0);
+    --destructive-text: oklch(0.78 0.18 25);
+    --epic: oklch(0.76 0.11 300);
+    --blue: oklch(0.72 0.13 250);
+    --gray-edge: oklch(0.55 0.012 260);
+
+    --primary-soft: oklch(0.74 0.17 150 / 12%);
+    --primary-chip: oklch(0.74 0.17 150 / 16%);
+    --amber-soft: oklch(0.8 0.13 82 / 12%);
+    --amber-chip: oklch(0.8 0.13 82 / 16%);
+    --danger-soft: oklch(0.62 0.2 25 / 14%);
+    --blue-soft: oklch(0.72 0.13 250 / 14%);
+
+    --dot-grid: oklch(0.3 0.014 260);
+
+    /* A 5% no se ve nada sobre fondo oscuro: subir ~4x y pasar a negro puro. */
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-chip: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-drawer: -8px 0 24px rgb(0 0 0 / 0.4);
+    --shadow-modal: 0 20px 60px rgb(0 0 0 / 0.6);
+    --shadow-palette: 0 24px 64px rgb(0 0 0 / 0.62);
+    --shadow-tour: 0 12px 40px rgb(0 0 0 / 0.55);
+    --shadow-strong: var(--shadow-modal);
   }
 }
 
-* {
-  box-sizing: border-box;
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-amber-accent: var(--amber);
+  --color-blue-accent: var(--blue);
+  --color-chrome: var(--chrome);
+  --color-hairline: var(--hairline);
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  /* El mono es estructural: identificadores, rutas, comandos, atajos. */
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  code {
+    font-size: 0.86em;
+    background: var(--muted);
+    border-radius: 4px;
+    padding: 0.05em 0.35em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.86em;
-  background: var(--surface-2);
-  border-radius: 4px;
-  padding: 0.05em 0.35em;
-}
+/* ---------- Layout shell ---------- */
 
 .app {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-
-/* ---------- Top bar ---------- */
-
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.55rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  z-index: 20;
-}
-
-.topbar h1 {
-  font-size: 1.05rem;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.workspace {
-  max-width: 34ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  direction: rtl; /* show the tail of the path */
-  color: var(--muted);
-}
-
-.topbar-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.save-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.save-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.save-indicator.dirty .save-dot,
-.save-indicator.saving .save-dot {
-  background: var(--amber);
-}
-
-.save-indicator.saving .save-dot {
-  animation: pulse 1s ease-in-out infinite;
-}
-
-.save-indicator.error .save-dot {
-  background: var(--danger);
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.3;
-  }
-}
-
-.save-banner {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.45rem 1rem;
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
-}
-
-.workspace-banner {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.45rem 1rem;
-  background: var(--amber-soft);
-  color: var(--amber);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.live-indicator {
-  font-size: 0.82rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.live-indicator.on {
-  color: var(--accent);
-}
-
-/* ---------- Buttons ---------- */
-
-.btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 8px;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  transition: background 0.12s ease, border-color 0.12s ease;
-}
-
-.btn:hover {
-  background: var(--surface-2);
-}
-
-.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.btn.primary:hover {
-  filter: brightness(1.05);
-}
-
-.btn.primary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn.ghost {
-  background: transparent;
-}
-
-.btn.small {
-  padding: 0.2rem 0.6rem;
-  font-size: 0.78rem;
-}
-
-.icon-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 0.2rem 0.45rem;
-}
-
-.icon-btn:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-/* ---------- Layout ---------- */
 
 .main {
   flex: 1;
@@ -251,275 +221,199 @@ code {
   flex: 1;
   position: relative;
   min-width: 0;
-  background: var(--bg);
+  background: var(--background);
 }
 
-.center-screen {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-}
-
-/* ---------- Palette ---------- */
-
-.palette {
-  width: 218px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 0.9rem 0.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  overflow-y: auto;
-  z-index: 10;
-}
-
-.palette h2 {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin: 0;
-}
-
-.palette-help {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin: 0 0 0.3rem;
-}
-
-.palette-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  width: 100%;
-  padding: 0.55rem 0.6rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  cursor: grab;
-  text-align: left;
-  color: var(--text);
-  font: inherit;
-  transition: border-color 0.12s ease, box-shadow 0.12s ease;
-  touch-action: none;
-}
-
-.palette-item:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow);
-}
-
-.palette-item.dragging {
-  opacity: 0.4;
-}
-
-.palette-emoji {
-  font-size: 1.35rem;
-}
-
-.palette-texts {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-width: 0;
-}
-
-.palette-texts strong {
-  font-size: 0.86rem;
-}
-
-.palette-texts small {
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.palette-foot {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  border-top: 1px dashed var(--border);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.palette-foot p {
-  margin: 0.35rem 0;
-}
-
-.palette-ghost {
-  padding: 0.55rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-strong);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: grabbing;
-}
-
-/* ---------- Cards (nodes) ---------- */
+/* ---------- Cards (canvas + kanban nodes) ---------- */
 
 .card {
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 0.7rem 0.85rem;
+  border-radius: 9px;
+  box-shadow: var(--shadow-card);
+  padding: 13px 14px;
   transition: box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
+.card:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
 .card.selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  box-shadow: 0 0 0 3px var(--primary-chip), var(--shadow-card);
 }
 
 .spec-card {
   cursor: pointer;
 }
 
-.spec-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.spec-num {
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.badge.ok {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.badge.pending {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-
-.badge.done {
-  background: var(--accent-soft);
-  color: var(--accent);
-  outline: 1px solid var(--accent);
-}
-
-.spec-name {
-  margin: 0.45rem 0 0.6rem;
-  font-size: 1rem;
-  text-transform: capitalize;
-  line-height: 1.25;
-}
-
-.progress {
-  height: 7px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--amber);
-  transition: width 0.25s ease;
-}
-
-.progress-fill.ok,
-.progress-fill.done {
-  background: var(--accent);
-}
-
-.spec-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 0.45rem;
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
-.spec-open-hint {
-  opacity: 0;
-  transition: opacity 0.12s ease;
-  color: var(--blue);
-}
-
-.spec-card:hover .spec-open-hint {
-  opacity: 1;
-}
-
 .note-card {
-  border-top: 3px solid var(--amber);
+  border-left: 3px solid var(--amber);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.note-text {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 0.88rem;
+/* ---------- Group frames (spec 041) ----------
+   El marco no captura el puntero: las tarjetas que quedan dentro tienen que
+   seguir siendo clicables. Solo la cabecera lo hace, y por eso es también el
+   asa de arrastre (`dragHandle` en convert.ts). */
+
+.group-frame {
+  position: relative;
+  border: 1.5px dashed;
+  border-radius: 12px;
+  pointer-events: none;
 }
 
-.note-editor {
-  width: 100%;
-  min-height: 76px;
-  resize: vertical;
+.group-frame.selected {
+  border-style: solid;
+  box-shadow: 0 0 0 3px var(--primary-chip);
+}
+
+.group-handle {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  pointer-events: all;
+  cursor: grab;
+  max-width: calc(100% - 28px);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-handle:active {
+  cursor: grabbing;
+}
+
+.group-title-input {
+  background: transparent;
+  border: 0;
+  outline: 0;
   font: inherit;
-  padding: 0.4rem 0.5rem;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  min-width: 8ch;
 }
 
-.note-file {
-  font-size: 0.7rem;
-  color: var(--muted);
-  font-family: ui-monospace, monospace;
-  word-break: break-all;
+/* ---------- Status + progress (shared canvas/kanban/sheet) ---------- */
+
+.badge-tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
-/* React Flow handles */
+.badge-tone::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.badge-tone.ok,
+.badge-tone.done {
+  color: var(--primary-text);
+}
+
+.badge-tone.pending {
+  color: var(--amber-text);
+}
+
+.badge-tone.error {
+  color: var(--destructive-text);
+  cursor: help;
+}
+
+.badge-tone.warn {
+  color: var(--amber-text);
+  cursor: help;
+}
+
+.progress-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--amber);
+  transition: width 0.25s ease;
+}
+
+.progress-fill.ok {
+  background: var(--primary);
+}
+
+.progress-fill.done {
+  background: var(--primary-strong);
+}
+
+/* ---------- React Flow chrome ---------- */
 
 .react-flow__handle {
   width: 9px;
   height: 9px;
-  background: var(--muted);
-  border: 2px solid var(--surface);
+  background: var(--muted-foreground);
+  border: 2px solid var(--card);
 }
 
 .react-flow__handle:hover {
-  background: var(--accent);
+  background: var(--primary);
 }
 
-/* ---------- Edges ---------- */
+.react-flow__attribution {
+  background: transparent;
+}
+
+.react-flow__controls,
+.react-flow__minimap {
+  box-shadow: var(--shadow-card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Filtros de la ContextStrip: atenúan, nunca ocultan (spec 030, R8). */
+.react-flow__node.filter-dimmed {
+  opacity: 0.35;
+}
+
+/* ---------- Edges: purpose chip + selector (spec 009 + 010 R3) ---------- */
 
 .edge-label {
   position: absolute;
   pointer-events: all;
-  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.08rem 0.55rem;
-  font-size: 0.74rem;
-  color: var(--text);
-  box-shadow: var(--shadow);
+  padding: 2px 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--foreground);
+  box-shadow: var(--shadow-chip);
   cursor: pointer;
   user-select: none;
 }
@@ -531,299 +425,162 @@ code {
 .edge-label.empty:hover,
 .edge-label.selected {
   opacity: 1;
-  border-color: var(--accent);
+  border-color: var(--primary);
 }
 
-.edge-label-input {
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  width: 12ch;
-  outline: none;
+.edge-label.kind-related {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
-/* ---------- Overlays ---------- */
+.edge-label.kind-depends {
+  border-color: var(--amber);
+  color: var(--amber-text);
+}
 
-.loading-overlay {
+.edge-label.kind-blocks {
+  border-color: var(--destructive);
+  color: var(--destructive-text);
+}
+
+.edge-label.kind-contains {
+  border-color: var(--gray-edge);
+  color: var(--gray-edge);
+}
+
+/* Purpose selector opened right on the edge (create or double-click). */
+.edge-picker {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: 0.95rem;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  z-index: 5;
-}
-
-.empty-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.empty-card {
-  pointer-events: auto;
-  max-width: 26rem;
-  text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 1.6rem 1.8rem;
-}
-
-.empty-card h2 {
-  font-size: 1.05rem;
-  margin: 0.2rem 0 0.5rem;
-}
-
-.empty-card p {
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.empty-emoji {
-  font-size: 2.2rem;
-  margin: 0;
-}
-
-.load-error-detail {
-  color: var(--danger) !important;
-  font-family: ui-monospace, monospace;
-  font-size: 0.8rem !important;
-  word-break: break-word;
-}
-
-/* ---------- Modal ---------- */
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(9, 12, 17, 0.55);
-  display: grid;
-  place-items: center;
-  z-index: 50;
-}
-
-.modal {
-  width: min(26rem, calc(100vw - 2rem));
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-strong);
-  padding: 1.3rem 1.4rem;
+  pointer-events: all;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-}
-
-.modal h2 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.modal label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.modal input {
+  gap: 2px;
+  min-width: 13rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  padding: 0.5rem 0.6rem;
-}
-
-.modal input:focus {
-  outline: 2px solid var(--accent-soft);
-  border-color: var(--accent);
-}
-
-.modal-note {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.modal-error {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--danger);
-  background: var(--danger-soft);
-  border-radius: 8px;
-  padding: 0.45rem 0.6rem;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-}
-
-/* ---------- Drawer ---------- */
-
-.drawer {
-  width: 350px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  padding: 0.3rem;
   z-index: 10;
-  animation: drawer-in 0.16s ease;
 }
 
-@keyframes drawer-in {
-  from {
-    transform: translateX(24px);
-    opacity: 0;
-  }
-}
-
-.drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.8rem 1rem 0.3rem;
-}
-
-.drawer-head h2 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.drawer-sub {
+.edge-picker button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0 1rem;
-  margin: 0.2rem 0 0.4rem;
-  font-size: 0.78rem;
-  flex-wrap: wrap;
-}
-
-.drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 1rem 1rem;
-}
-
-.drawer-body h3 {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  margin: 1rem 0 0.4rem;
-}
-
-.drawer-dim {
-  color: var(--muted);
-  padding: 0 1rem;
-  font-size: 0.85rem;
-}
-
-.drawer-error {
-  color: var(--danger);
-  background: var(--danger-soft);
-  border-radius: 8px;
-  margin: 0.4rem 1rem;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.8rem;
-}
-
-.task-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.task-list label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  padding: 0.35rem 0.4rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
+  padding: 0.32rem 0.5rem;
   cursor: pointer;
-  font-size: 0.87rem;
+  text-align: left;
 }
 
-.task-list label:hover {
-  background: var(--surface-2);
+.edge-picker button:hover,
+.edge-picker button.active {
+  background: var(--accent);
 }
 
-.task-list input[type="checkbox"] {
-  accent-color: var(--accent);
-  width: 15px;
-  height: 15px;
-  margin-top: 0.15rem;
+.edge-picker .picker-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
-.task-done {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.spec-excerpt {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.6rem 0.7rem;
-  font-size: 0.74rem;
-  line-height: 1.5;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 16rem;
-  overflow-y: auto;
-  margin: 0;
-}
-
-.drawer-note {
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-
-/* ---------- React Flow chrome tweaks ---------- */
-
-.react-flow__attribution {
+.edge-picker input {
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
   background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  outline: none;
 }
 
-.react-flow__controls,
-.react-flow__minimap {
-  box-shadow: var(--shadow);
-  border-radius: 8px;
+.edge-picker input:focus {
+  border-color: var(--primary);
+}
+
+/* Teaching layer: one quiet line explaining why the purpose matters. */
+.edge-picker .picker-why {
+  margin: 0.25rem 0 0.1rem;
+  padding: 0.35rem 0.5rem 0;
+  border-top: 1px dashed var(--border);
+  max-width: 15rem;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Welcome tour (spec 007, R3 → spec 030) ---------- */
+
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 20 28 / 0.5);
+}
+
+.tour-ring {
+  position: fixed;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  /* The giant shadow dims everything except the highlighted target. */
+  box-shadow: 0 0 0 9999px rgb(15 20 28 / 0.5);
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.tour-card {
+  position: fixed;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow-tour);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
-@media (max-width: 800px) {
-  .workspace {
-    display: none;
-  }
+/* ---------- Misc ---------- */
 
-  .palette {
-    width: 170px;
-  }
+.palette-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0.45rem 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: grabbing;
+}
 
-  .drawer {
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    box-shadow: var(--shadow-strong);
-  }
+.note-editor {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  padding: 0.4rem 0.5rem;
 }

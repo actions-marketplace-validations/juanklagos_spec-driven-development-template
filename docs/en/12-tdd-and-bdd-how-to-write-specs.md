@@ -1,5 +1,11 @@
 # 🧪 TDD and BDD: how to write strong specifications
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>How-to</strong> Steps for one specific job. Assumes you already know the basics.</p>
+
+<!-- sdd:doc-type:end -->
+
 <a href="../README.md"><img src="https://img.shields.io/badge/⬅️_Back_to_index-2D3139?style=for-the-badge" alt="Back to index"></a>
 
 ---
@@ -137,20 +143,3 @@ EARS checklist:
 - Mixing business scope and technical detail in one section.
 - Not updating `history.md` when scenarios change.
 - Implementing without confirming the spec is still current.
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
-```

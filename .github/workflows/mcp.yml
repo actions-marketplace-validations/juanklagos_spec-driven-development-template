@@ -36,3 +36,25 @@ jobs:
 
       - name: MCP integration test
         run: npm run mcp:test
+
+      - name: npm package smoke test (packed tarballs)
+        run: npm run mcp:pack:smoke
+
+      # builder/ is a standalone Vite app with its own lockfile: the root
+      # workspaces glob is packages/* only, so `npm run typecheck` / `npm run
+      # build` above never reach it. Without this step CI asserts things about
+      # builder/src (the mirror asserts in scripts/test-mcp-integration.mjs read
+      # those files as text) while never compiling them.
+      # `npm run build` in builder/ is `tsc --noEmit && vite build`, so one
+      # command covers both typecheck and build.
+      - name: Builder typecheck + build
+        working-directory: builder
+        run: npm ci && npm run build
+
+      # Spec 024: unit tests for the domain logic that guards "the .md is the
+      # source of truth" — sdd-core's approval/state rule, the builder's
+      # board↔canvas converter, the EARS lint, and the sections.ts mirror.
+      # Runs last because the builder suite needs builder/node_modules, which
+      # the step above installs. Root devDeps (vitest) came from `npm ci`.
+      - name: Unit tests (Vitest — sdd-core + builder)
+        run: npm run test:unit

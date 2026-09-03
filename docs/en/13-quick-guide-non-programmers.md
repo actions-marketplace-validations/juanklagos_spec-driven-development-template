@@ -1,10 +1,24 @@
 # 🚀 Quick guide for non-programmers
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Tutorial</strong> A guided lesson. Follow it start to finish and you will have built something.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## 🌍 Language pair / Par de idioma
 
 - English: **13-quick-guide-non-programmers.md**
 - Español: [../es/13-guia-rapida-no-programadores.md](../es/13-guia-rapida-no-programadores.md)
 
+
+
+> [!IMPORTANT]
+> **Where are these scripts?** It depends on how you installed SDD:
+> - If you added the `spec/` folder to a project you already had (the usual case), they need `spec/` in front: `./spec/scripts/new-spec.sh …`
+> - If you created the project from scratch with the template, they are as shown: `./scripts/new-spec.sh …`
+>
+> Run them from your project's top folder, in a terminal.
 
 ## 🗣️ Friendly prompt (copy/paste)
 
@@ -83,20 +97,3 @@ List gaps and exact fixes before implementation.
 
 ## Next step
 - [docs/en/14-intermediate-guide.md](./14-intermediate-guide.md)
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
-```

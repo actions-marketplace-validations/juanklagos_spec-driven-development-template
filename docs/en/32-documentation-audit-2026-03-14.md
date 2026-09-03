@@ -1,5 +1,11 @@
 # Documentation audit (2026-03-14)
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Project</strong> Repository material: roadmap, releases and audits. Not product documentation.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## 🌍 Language pair / Par de idioma
 
 - English: **32-documentation-audit-2026-03-14.md**
@@ -54,21 +60,4 @@ My project is: [describe your project in plain language].
 If it is new, initialize it from this template.
 If it already exists, adapt it without breaking current behavior.
 Keep me in SDD flow (idea -> spec -> plan -> tasks -> implementation), in simple language.
-```
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
 ```

@@ -9,8 +9,10 @@ Hard stop:
 - No hay código sin spec aprobada y plan consistente.
 
 Execution workspace:
-- Use `www/<project-name>/` as the recommended default workspace for runnable code.
-- Usa `www/<nombre-proyecto>/` como espacio de trabajo recomendado por defecto para código ejecutable.
+- Inside THIS template repository, put runnable code under `www/<project-name>/`.
+- For a project that already exists somewhere else — the common case — install the compact `spec/` sidecar in it and leave the code where it is. That is the recommended default workspace for real work.
+- Dentro de ESTA plantilla, el código ejecutable va en `www/<nombre-proyecto>/`.
+- Para un proyecto que ya existe en otro sitio —el caso normal— instala el sidecar compacto `spec/` y deja el código donde está. Ese es el espacio de trabajo recomendado por defecto para el trabajo real.
 - The user may choose another target path.
 - If the target project lives inside this template, keep it under `www/`.
 - For real external projects, install the compact `spec/` sidecar and keep code in the project root.
@@ -22,6 +24,7 @@ Required behavior:
 3. Work from one active specification.
 4. If gate is not met, refine docs (`spec`, `plan`, `tasks`, `history`, `bitacora`) only.
 5. Keep traceability in `history.md`, `specs/INDEX.md`, and `bitacora/`.
+6. Record a decision in `bitacora/decisiones/YYYY-MM-DD-<slug>.md` when it chose between real alternatives, will be expensive to reverse, or a future reader would ask "why is it like this?". Include a "when to revisit" section, source every rationale (commit, `file:line`, spec history, CHANGELOG, `idea/`), and never invent one.
 
 Validation commands:
 - `./scripts/validate-sdd.sh . --strict`

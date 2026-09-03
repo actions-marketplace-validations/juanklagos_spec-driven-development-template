@@ -1,5 +1,11 @@
 # Prompt matrix by goal
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Reference</strong> Facts to consult while you work. Not meant to be read end to end.</p>
+
+<!-- sdd:doc-type:end -->
+
 <a href="../README.md"><img src="https://img.shields.io/badge/⬅️_Back_to_index-2D3139?style=for-the-badge" alt="Back to index"></a>
 
 ---
@@ -51,20 +57,3 @@ At the end, leave logbook and handoff updates.
 - One major change = one active spec.
 - No implementation without `tasks.md`.
 - If the idea changes, update `history.md` and logbook.
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
-```

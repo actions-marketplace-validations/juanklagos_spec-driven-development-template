@@ -1,5 +1,11 @@
 # Banco de prompts validados
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Referencia</strong> Datos para consultar mientras trabajas. No está pensada para leerse entera.</p>
+
+<!-- sdd:doc-type:end -->
+
 <a href="../README.md"><img src="https://img.shields.io/badge/⬅️_Volver_al_índice-2D3139?style=for-the-badge" alt="Volver al índice"></a>
 
 ---
@@ -12,7 +18,7 @@
 
 ## 🗣️ Prompt amigable (copiar y pegar)
 
-Usa esto cuando no eres técnico y quieres que la IA haga la integración + guía completa:
+Úsalo si no eres técnico y quieres que la IA lo integre todo y te vaya guiando:
 
 ```text
 Usando https://github.com/juanklagos/spec-driven-development-template, crea todo lo necesario para llevar a cabo mi proyecto de principio a fin.
@@ -25,7 +31,7 @@ No omitas especificación, plan, tareas, traza de refinamiento, bitácora y vali
 ```
 
 
-> Prompts probados que producen resultados consistentes y de alta calidad en ChatGPT, Claude, Gemini, Copilot y Cursor.
+> Prompts que ya se usaron en ChatGPT, Claude, Gemini, Copilot y Cursor, y que devuelven algo parecido en todos. Ninguno es mágico: lo que hacen es no dejarle huecos al modelo.
 
 ## 🎯 Cómo usar este banco
 
@@ -157,20 +163,3 @@ Cada respuesta de IA durante trabajo SDD debería incluir:
 4. **Cambios realizados** — qué se modificó
 5. **Validación** — ¿ejecutamos `validate-sdd.sh`?
 6. **Próximo paso exacto** — una acción clara para la siguiente sesión
-
-## 💡 Tips rápidos
-
-- Empieza con una descripción corta del proyecto en lenguaje simple.
-- Pide a la IA confirmar la spec activa antes de programar.
-- Cierra cada sesión con validación y próximo paso claro.
-
-## 📊 Flujo visual
-
-```mermaid
-flowchart LR
-  A["Idea del proyecto"] --> B["Spec aprobada"]
-  B --> C["Plan alineado"]
-  C --> D["Tareas priorizadas"]
-  D --> E["Implementación"]
-  E --> F["Validación + Bitácora"]
-```

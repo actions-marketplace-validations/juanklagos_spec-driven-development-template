@@ -1,5 +1,11 @@
 # MCP Server Guide
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>How-to</strong> Steps for one specific job. Assumes you already know the basics.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Purpose
 
 This guide is only for MCP setup and connectivity.
@@ -33,19 +39,16 @@ Transports:
 - `stdio`
 - `Streamable HTTP`
 
-Tools:
-- `sdd_create_workspace`
-- `sdd_create_spec`
-- `sdd_validate`
-- `sdd_check_gate`
-- `sdd_record_user_consent`
-- `sdd_list_specs`
-- `sdd_generate_status`
-- `sdd_generate_roadmap`
-- `sdd_append_project_log`
-- `sdd_write_daily_log`
-- `sdd_write_handoff`
-- `sdd_write_decision`
+Tools — **39 in total**. This guide does not list them one by one on purpose: that list drifted out of date twice. The complete, always-current reference is [guide 41](./41-complete-mcp-reference.md). What they cover:
+
+- **Create and validate**: workspaces, numbered specs, validation, the gate, consent, spec scoring, EARS linting.
+- **Read and write specs**: whole documents, guided sections, the INDEX row, and the full task list (add, rename, remove, move, tick).
+- **The board**: read it, write it, connect two cards, and the board view for MCP-Apps clients.
+- **Logbook**: decisions, handoffs, daily logs, the project log — read and write.
+- **Reports**: STATUS.md and the roadmap.
+- **Existing projects**: install the `spec/` folder, discover legacy structure, check the policy, check drift.
+- **Stay current**: compare your installed version against the server, and upgrade.
+- **The builder's AI queue**: claim a request, answer it with a proposal.
 
 Structured tool output:
 - each tool exposes `outputSchema`
@@ -75,6 +78,7 @@ Prompts:
 - `easy_validate_project`
 - `easy_show_next_step`
 - `easy_close_session`
+- `sdd_serve_requests` — the queue-serving loop for the builder's AI requests (no install needed in clients that show MCP prompts as slash commands)
 
 ## Local setup
 
@@ -111,6 +115,8 @@ Related references:
 - [Command Results Reference](./40-command-results-reference.md)
 
 ## Copy-paste config examples
+
+> **Shortcut (spec 032):** `npx @juanklagos/sdd-mcp@latest connect` writes these files for you, for seven clients, merging into whatever you already have. See guide 51. The examples below stay as the manual reference.
 
 Reference examples:
 - `packages/sdd-mcp/examples/.cursor/mcp.json`

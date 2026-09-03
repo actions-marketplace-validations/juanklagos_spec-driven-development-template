@@ -1,16 +1,14 @@
 # Project Organization Map
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Reference</strong> Facts to consult while you work. Not meant to be read end to end.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Purpose
 
-This document explains how the repository is organized at the folder level.
-
-It is not a code map.
-It is an operating map for humans and AI agents so they know:
-- what belongs in each folder
-- what is framework-only
-- what is project-runtime material
-- what should be edited often
-- what should remain stable
+This document explains how the repository is organized at the folder level. It maps operations, not code — the point is that a human or an agent opening the repo for the first time can tell what belongs in each folder, which parts are framework-only and which are project material, and which files are meant to change every session versus which are meant to sit still.
 
 ## Reading rule
 
@@ -216,10 +214,12 @@ What belongs here:
 Subfolders:
 - `packages/sdd-core/`
 - `packages/sdd-mcp/`
+- `packages/create-sdd-project/`
 
 Meaning:
 - `sdd-core` contains reusable logic
 - `sdd-mcp` exposes that logic to AI clients through MCP
+- `create-sdd-project` is the `npx @juanklagos/create-sdd-project` scaffolder that installs the SDD structure into a new or existing project
 
 When to update:
 - when framework behavior changes in code

@@ -3,10 +3,10 @@ title: SDD Template
 description: Aprende Spec-Driven Development y aplícalo en proyectos reales con agentes de IA.
 template: splash
 hero:
-  tagline: Aprende Spec-Driven Development y aplícalo en proyectos reales — con la IA como copiloto y una regla de oro verificada por máquina. No hay código sin spec aprobada y plan consistente.
+  tagline: "Una sola regla: no se escribe código hasta que apruebas una especificación escrita. Un script comprueba esa regla cada vez que lo ejecutas, y te dice exactamente qué revisó."
   actions:
-    - text: Empieza con las guías
-      link: ./guides/00-introduccion/
+    - text: Empieza por las guías
+      link: ./guides/00-introduction/
       icon: right-arrow
     - text: GitHub
       link: https://github.com/juanklagos/spec-driven-development-template
@@ -14,19 +14,120 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+{/* Spec 034 — aquí no hay tarjetas a propósito. Cuatro tarjetas con icono
+    competían entre sí y no ganaba ninguna; el lector no sabía cuál era su
+    puerta. Enlaces agrupados, jerarquía solo por tipografía. */}
 
-<CardGrid stagger>
-	<Card title="Aprende por niveles" icon="open-book">
-		Cada guía está etiquetada por nivel en el menú. Rutas: [Básico](./guides/13-guia-rapida-no-programadores/) · [Intermedio](./guides/14-guia-intermedia/) · [Avanzado](./guides/15-guia-avanzada/) — incluso si no programas. O aprende haciendo con el [curso interactivo](https://github.com/juanklagos/aprende-sdd).
-	</Card>
-	<Card title="Aplícalo de verdad" icon="rocket">
-		Sidecar compacto `spec/` para proyectos reales, comandos `/sdd:*` para agentes y scripts de validación que exigen la compuerta.
-	</Card>
-	<Card title="Estado del arte" icon="star">
-		Dónde está este template frente a Spec Kit, Kiro, OpenSpec y el ecosistema 2026: [SDD en 2026](./guides/50-estado-del-arte-sdd-2026/).
-	</Card>
-	<Card title="In English" icon="translate">
-		All documentation exists in English: use the language picker or go to [the English guides](../en/guides/00-introduction/).
-	</Card>
-</CardGrid>
+<div class="sdd-home">
+
+## Esto es lo que hace
+
+Ejecuta la comprobación en cualquier proyecto. Lee tus archivos y te dice, en
+una pantalla, si ya puedes escribir código — con un aviso real, porque una
+salida perfecta parecería una maqueta:
+
+<div class="sdd-term">
+<div class="sdd-term-bar"><span>./scripts/check-sdd-gate.sh</span><span>salida literal</span></div>
+
+```
+Checking SDD gate in: /Users/jk/my-project
+[OK] SDD policy check
+[OK] 001-auth has approval status section
+[OK] 001-auth approved with minimum plan consistency signals
+[OK] 001-auth approved with checklist tasks
+[OK] User consent log present for execution stage: .sdd/user-consent.log
+[OK] 001-auth has recorded user consent
+[WARN] 002-billing not approved yet (implementation gate should remain closed)
+
+Compuerta / Gate: ABIERTA / open — 1 spec(s) aprobada(s) y consentida(s) / approved and consented
+```
+
+</div>
+
+<p class="sdd-term-note">El script emite sus comprobaciones en inglés; solo las líneas de cierre son bilingües. Traducirlas aquí sería mentir sobre lo que vas a ver.</p>
+
+<div class="sdd-doors">
+<div>
+
+### No escribo código
+
+Eres fundador, product manager o simplemente tienes curiosidad. Vas a describir
+lo que quieres y dejar que un asistente de IA escriba.
+
+- [Empieza aquí, sin jerga](https://github.com/juanklagos/spec-driven-development-template/blob/main/START_HERE_NON_TECH.md)
+- [Guía rápida para no programadores](./guides/13-quick-guide-non-programmers/)
+- [Onboarding en 30 minutos](./guides/23-30-minute-onboarding/)
+- [Glosario — las palabras que frenan](./guides/04-glossary/)
+
+</div>
+<div>
+
+### Escribo código
+
+Vas a instalarlo, conectar tu herramienta de IA y ejecutar las comprobaciones.
+
+- [Inicio rápido](https://github.com/juanklagos/spec-driven-development-template/blob/main/QUICKSTART.md)
+- [Conecta tu herramienta de IA (MCP)](./guides/33-mcp-server-guide/)
+- [El tablero visual](./guides/51-sdd-builder-visual-guide/)
+- [Referencia completa de MCP](./guides/41-complete-mcp-reference/)
+
+</div>
+</div>
+
+## Encuentra una guía por lo que necesitas
+
+<div class="sdd-needs">
+<div>
+
+**Aprende haciendo**
+
+- [Guía rápida para no programadores](./guides/13-quick-guide-non-programmers/)
+- [Onboarding en 30 minutos](./guides/23-30-minute-onboarding/)
+- [La ruta completa de 3 niveles](./guides/18-complete-3-level-path/)
+
+</div>
+<div>
+
+**Consigue algo concreto**
+
+- [Úsalo con cualquier herramienta de IA](./guides/03-how-to-use-with-any-ai/)
+- [El tablero visual](./guides/51-sdd-builder-visual-guide/)
+- [Actualiza sin sorpresas](./guides/52-upgrade-guide/)
+
+</div>
+<div>
+
+**Consulta un dato**
+
+- [Glosario](./guides/04-glossary/)
+- [Referencia completa de MCP](./guides/41-complete-mcp-reference/)
+- [Referencia del builder](./guides/54-builder-reference/)
+
+</div>
+<div>
+
+**Entiende por qué**
+
+- [Introducción](./guides/00-introduction/)
+- [El flujo de trabajo](./guides/02-workflow/)
+- [SDD en 2026](./guides/50-sdd-state-of-the-art-2026/)
+
+</div>
+</div>
+
+Cada guía dice cuál de estas es, justo debajo de su título. El menú lateral
+está agrupado igual.
+
+## O abre el tablero visual
+
+Un comando, desde la carpeta de tu proyecto:
+
+```bash
+npx @juanklagos/sdd-mcp@latest --http
+```
+
+Se abre el builder en tu navegador, con el servidor al que conectas tu agente.
+Si prefieres una ventana propia, [SDD Desk](./download/) es el mismo tablero
+como app de escritorio.
+
+</div>

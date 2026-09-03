@@ -7,46 +7,41 @@
 | 003 | distribution-and-tutor | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-17 |
 | 004 | site-dashboard-community | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-17 |
 | 005 | learning-for-everyone | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-17 |
-| 006 | visual-spec-builder | In Progress / En progreso (F1-F2 hechas; F3 pospuesta) | High / Alta | Juan Klagos / Claude | 2026-07-20 |
-| 007 | builder-v2-easy | In Progress / En progreso | High / Alta | Juan Klagos / Claude | 2026-07-20 |
-| 008 | builder-v3-ai | Draft / Borrador | High / Alta | Juan Klagos / Claude | 2026-07-20 |
-| 009 | builder-v4-teams | Draft / Borrador | Medium / Media | Juan Klagos / Claude | 2026-07-20 |
-
-## 🌐 Bilingual support / Soporte bilingüe
-
-- EN: This repository is designed to be used in English and Spanish.
-- ES: Este repositorio está diseñado para usarse en inglés y español.
-- EN: Keep instructions simple, direct, and copy/paste-ready.
-- ES: Mantén instrucciones simples, directas y listas para copiar/pegar.
-
-## 🗣️ Prompt base / Base prompt
-
-```text
-EN: Using https://github.com/juanklagos/spec-driven-development-template, guide me step by step with SDD for my project.
-My project is: [describe project in plain language].
-Do not skip idea, spec, plan, tasks, logbook, and validation.
-
-ES: Usando https://github.com/juanklagos/spec-driven-development-template, guíame paso a paso con SDD para mi proyecto.
-Mi proyecto es: [explica el proyecto en lenguaje simple].
-No omitas idea, spec, plan, tasks, bitácora y validación.
-```
-
-## 💡 Tips / Consejos
-
-- EN: Ask the AI to confirm the active spec before coding.
-- ES: Pide a la IA confirmar la spec activa antes de programar.
-- EN: Keep one clear next step at the end of each session.
-- ES: Deja un próximo paso claro al final de cada sesión.
-- EN: Prefer simple language and concrete deliverables.
-- ES: Prefiere lenguaje simple y entregables concretos.
-
-## 📊 Visual flow / Flujo visual
-
-```mermaid
-flowchart LR
-  A["EN: Idea / ES: Idea"] --> B["EN: Approved spec / ES: Spec aprobada"]
-  B --> C["EN: Aligned plan / ES: Plan alineado"]
-  C --> D["EN: Prioritized tasks / ES: Tareas priorizadas"]
-  D --> E["EN: Implementation / ES: Implementación"]
-  E --> F["EN: Validation + logbook / ES: Validación + bitácora"]
-```
+| 006 | visual-spec-builder | Done / Completada (T7b demo Pages diferida a propósito) | High / Alta | Juan Klagos / Claude | 2026-08-13 |
+| 007 | builder-v2-easy | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-20 |
+| 008 | builder-v3-ai | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-20 |
+| 009 | builder-v4-teams | Done / Completada | Medium / Media | Juan Klagos / Claude | 2026-07-21 |
+| 010 | builder-v5-pro-ux | Done / Completada | High / Alta | Juan Klagos / Claude | 2026-07-21 |
+| 011 | one-command-launcher | In Progress / En progreso (T1, T2, T7 hechas; queda la ruta `npx`: T3-T6, T8) | Medium / Media | Juan Klagos / Claude | 2026-08-13 |
+| 012 | gate-verdict | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-21 |
+| 013 | gate-integrity | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-21 |
+| 014 | builder-first-five-minutes | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-21 |
+| 015 | builder-first-session | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-21 |
+| 016 | front-door | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 017 | docs-navigation | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 018 | brand-logo | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 019 | docs-links | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 020 | front-door-two-commands | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 021 | silent-version-mismatch | Done / Completada (T10 la verifica el propietario al publicar) | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-23 |
+| 022 | drawer-tareas-colapsables | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-07-22 |
+| 023 | desk-electron | Done / Completada (T9 firma fuera de alcance por decisión) | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-13 |
+| 024 | nucleo-con-pruebas | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-23 |
+| 025 | semaforo-de-deriva | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-23 |
+| 026 | tema-docs | Done / Completada (T6 ticker diferido a propósito) | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-23 |
+| 027 | mcp-full-coverage | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-07-23 |
+| 028 | mcp-builder-superficie-completa | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / OpenCode | 2026-08-08 |
+| 029 | actualizacion-sin-sorpresas | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-12 |
+| 030 | builder-rediseno-2a | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos | 2026-08-11 |
+| 031 | asistencia-ia-sin-copy-paste | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-12 |
+| 032 | conectar-agente-en-un-paso | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-12 |
+| 033 | documentacion-por-tipos | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-12 |
+| 034 | rediseno-documentacion | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-08-13 |
+| 035 | rediseno-docs-handoff | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-17 |
+| 036 | revision-ia-y-asistente-sin-bloqueo | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-19 |
+| 037 | evidencia-de-aprobacion-profesional | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-08-20 |
+| 038 | refs-de-shadcn-en-react-18 | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-20 |
+| 039 | contexto-de-spec-al-ampliar-con-ia | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-08-20 |
+| 040 | instalador-fija-la-version | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-25 |
+| 041 | grupos-de-json-canvas | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-25 |
+| 042 | no-perder-trabajo | Done / Completada | High / Alta | Juan Carlos Alvarez Lagos / Claude | 2026-08-30 |
+| 043 | el-template-usa-sus-herramientas | Done / Completada | Medium / Media | Juan Carlos Alvarez Lagos / Claude | 2026-08-30 |

@@ -6,12 +6,12 @@
     "url": "https://github.com/juanklagos/spec-driven-development-template",
     "source": "github"
   },
-  "version": "1.6.1",
+  "version": "2.8.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@juanklagos/sdd-mcp",
-      "version": "1.6.1",
+      "version": "2.8.0",
       "transport": {
         "type": "stdio"
       },
@@ -19,6 +19,12 @@
         {
           "name": "SDD_PROJECT_ROOT",
           "description": "Path to the SDD workspace (project with specs/ or a spec/ sidecar). Defaults to the current working directory.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SDD_WORKSPACES_ROOT",
+          "description": "Where sdd_create_workspace creates ./www/<project-name>. Defaults to the current working directory.",
           "isRequired": false,
           "isSecret": false
         }

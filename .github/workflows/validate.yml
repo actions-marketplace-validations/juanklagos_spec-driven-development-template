@@ -12,6 +12,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
+        with:
+          # Full history: validate-sdd.sh --strict compares against the pull
+          # request's base ref. With the default shallow clone that ref is not
+          # in the checkout, so the spec/history check silently never ran.
+          fetch-depth: 0
 
       - name: Verify multi-agent SDD rule files
         run: |
@@ -50,3 +55,17 @@ jobs:
 
       - name: Run check-sdd-gate.sh
         run: ./scripts/check-sdd-gate.sh .
+
+  license-surface:
+    # Separate job: a drifting license surface is not an SDD-discipline problem,
+    # and it must stay visible even when the validation job is red.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Run check-license-surface.sh
+        # Advisory for one release. Flip to --strict once it has proven quiet.
+        run: |
+          chmod +x ./scripts/check-license-surface.sh
+          ./scripts/check-license-surface.sh .

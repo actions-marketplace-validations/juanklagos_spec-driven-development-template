@@ -1,5 +1,11 @@
 # 30-minute onboarding
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Tutorial</strong> A guided lesson. Follow it start to finish and you will have built something.</p>
+
+<!-- sdd:doc-type:end -->
+
 <a href="../README.md"><img src="https://img.shields.io/badge/⬅️_Back_to_index-2D3139?style=for-the-badge" alt="Back to index"></a>
 
 ---
@@ -9,6 +15,14 @@
 - English: **23-30-minute-onboarding.md**
 - Español: [../es/23-onboarding-30-minutos.md](../es/23-onboarding-30-minutos.md)
 
+
+
+> [!IMPORTANT]
+> **Where are these scripts?** It depends on how you installed SDD:
+> - If you added the `spec/` folder to a project you already had (the usual case), they need `spec/` in front: `./spec/scripts/new-spec.sh …`
+> - If you created the project from scratch with the template, they are as shown: `./scripts/new-spec.sh …`
+>
+> Run them from your project's top folder, in a terminal.
 
 ## 🗣️ Friendly prompt (copy/paste)
 
@@ -27,9 +41,9 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
 
 > Get from zero to a validated SDD project in 30 minutes. This is your guided speed-run.
 
-## ⏱️ Minute-by-minute plan
+## Minute-by-minute plan
 
-### 🕐 Minutes 0–5: Orientation
+### Minutes 0–5: Orientation
 
 1. Read [`QUICKSTART.md`](../../QUICKSTART.md) — this gives you the full picture in 1 page
 2. Skim [`AI_START_HERE.md`](../../AI_START_HERE.md) if you're using an AI assistant
@@ -37,7 +51,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
    - **New project?** → Continue with Step 1 below
    - **Existing project?** → Use `adapt existing project` prompt from `QUICKSTART.md`
 
-### 🕐 Minutes 5–12: Define your idea
+### Minutes 5–12: Define your idea
 
 4. Open `idea/IDEA_GENERAL.md`
 5. Fill out these sections (don't overthink — you'll refine later):
@@ -51,7 +65,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
 > **AI shortcut:** paste your IDEA_GENERAL.md template to ChatGPT/Claude with:
 > *"Help me fill this out for a project that [describe your idea in 1 sentence]"*
 
-### 🕐 Minutes 12–22: Create first specification
+### Minutes 12–22: Create first specification
 
 6. Run: `./scripts/new-spec.sh "my-feature" "YourName"`
 7. Open the generated `specs/001-my-feature/spec.md` and fill:
@@ -62,7 +76,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
 8. Open `plan.md` and write 3–5 sentences about your technical approach
 9. Open `tasks.md` and break down the work into 5–10 checkboxes
 
-### 🕐 Minutes 22–27: Initialize logbook
+### Minutes 22–27: Initialize logbook
 
 10. Open `bitacora/global/PROJECT_LOG.md`
 11. Add your first session entry:
@@ -75,7 +89,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
     - Owner: YourName
     ```
 
-### 🕐 Minutes 27–30: Validate and celebrate
+### Minutes 27–30: Validate and celebrate
 
 12. Run: `./scripts/validate-sdd.sh . --strict`
 13. Fix any errors (there shouldn't be any if you followed the steps)
@@ -85,7 +99,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
     git commit -m "chore: initialize SDD structure with first spec"
     ```
 
-## 🎯 Your result after 30 minutes
+## Your result after 30 minutes
 
 | What you have | Where it lives |
 |---|---|
@@ -96,7 +110,7 @@ Do not skip specification, plan, tasks, refinement trace, logbook, and validatio
 | ✅ Session log entry | `bitacora/global/PROJECT_LOG.md` |
 | ✅ Validated structure | `validate-sdd.sh` passes |
 
-## 🤖 AI-assisted onboarding prompt
+## AI-assisted onboarding prompt
 
 If you want the AI to guide you interactively:
 
@@ -105,21 +119,4 @@ Using https://github.com/juanklagos/spec-driven-development-template as the main
 help me complete a 30-minute onboarding for my project: [DESCRIBE YOUR PROJECT].
 Walk me through each step: idea definition, first spec creation, and logbook setup.
 I want concrete outputs at each stage. Do not skip any steps.
-```
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
 ```

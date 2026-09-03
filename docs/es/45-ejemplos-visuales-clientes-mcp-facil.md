@@ -1,8 +1,14 @@
 # Ejemplos visuales por cliente para MCP fácil
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Referencia</strong> Datos para consultar mientras trabajas. No está pensada para leerse entera.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Propósito
 
-Esta guía muestra cómo debería verse el uso fácil de MCP en clientes reales.
+Cómo se ve el uso fácil de MCP en clientes reales, con los mensajes tal cual aparecen.
 
 No es una especificación de transporte. Es una referencia de experiencia de usuario.
 

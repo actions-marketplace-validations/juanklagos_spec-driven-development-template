@@ -1,5 +1,11 @@
 # Auditoría de documentación (2026-03-14)
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Proyecto</strong> Material del repositorio: roadmap, lanzamientos y auditorías. No es documentación de producto.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## 🌍 Par de idioma / Language pair
 
 - Español: **32-auditoria-documentacion-2026-03-14.md**
@@ -54,21 +60,4 @@ Mi proyecto es: [explica tu proyecto en lenguaje simple].
 Si es nuevo, inicialízalo desde este template.
 Si ya existe, adáptalo sin romper el comportamiento actual.
 Mantenme en flujo SDD (idea -> spec -> plan -> tasks -> implementación), con lenguaje claro.
-```
-
-## 💡 Tips rápidos
-
-- Empieza con una descripción corta del proyecto en lenguaje simple.
-- Pide a la IA confirmar la spec activa antes de programar.
-- Cierra cada sesión con validación y próximo paso claro.
-
-## 📊 Flujo visual
-
-```mermaid
-flowchart LR
-  A["Idea del proyecto"] --> B["Spec aprobada"]
-  B --> C["Plan alineado"]
-  C --> D["Tareas priorizadas"]
-  D --> E["Implementación"]
-  E --> F["Validación + Bitácora"]
 ```

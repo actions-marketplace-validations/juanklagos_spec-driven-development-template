@@ -1,27 +1,33 @@
 {
   "name": "@juanklagos/sdd-mcp",
-  "version": "1.6.1",
+  "version": "2.8.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "sdd-mcp": "./dist/index.js"
+    "sdd-mcp": "./dist/index.js",
+    "sdd-mcp-http": "./dist/http.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.typecheck.json",
     "start": "tsx src/index.ts",
     "start:http": "tsx src/http.ts",
+    "prepack": "npm run build && node ../../scripts/build-builder-ui.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
-    "@juanklagos/sdd-core": "1.6.1",
+    "@modelcontextprotocol/ext-apps": "^1.7.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@juanklagos/sdd-core": "2.8.0",
     "zod": "^3.25.76"
   },
   "description": "Spec-Driven Development MCP server: specs, plans, gates, consent, status, logbook tools and a visual dashboard. Bilingual EN/ES.",
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "TEMPLATE-OUTPUT.md"
   ],
   "repository": {
     "type": "git",
@@ -35,8 +41,8 @@
     "model-context-protocol",
     "specs"
   ],
-  "author": "Juan Klagos",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Juan Carlos Alvarez Lagos",
+  "license": "MIT",
   "engines": {
     "node": ">=18"
   },

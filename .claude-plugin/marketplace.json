@@ -1,24 +1,24 @@
 {
   "name": "sdd-template",
   "owner": {
-    "name": "Juan Klagos",
+    "name": "Juan Carlos Alvarez Lagos",
     "url": "https://github.com/juanklagos"
   },
   "metadata": {
     "description": "Spec-Driven Development workflow: bilingual (EN/ES) commands, portable skill, and machine-checked gate. No code before approved spec and consistent plan.",
-    "version": "1.6.1"
+    "version": "2.5.0"
   },
   "plugins": [
     {
       "name": "sdd",
       "source": "./",
-      "description": "SDD workflow commands (/sdd:help, /sdd:new, /sdd:spec, /sdd:gate, /sdd:close, /sdd:tutor) plus the portable sdd-workflow skill. Bilingual EN/ES.",
-      "version": "1.6.1",
+      "description": "SDD workflow commands (/sdd:help, /sdd:new, /sdd:spec, /sdd:gate, /sdd:decision, /sdd:close, /sdd:tutor) plus the portable sdd-workflow skill. Bilingual EN/ES.",
+      "version": "2.5.0",
       "author": {
-        "name": "Juan Klagos"
+        "name": "Juan Carlos Alvarez Lagos"
       },
       "homepage": "https://github.com/juanklagos/spec-driven-development-template",
-      "license": "PolyForm-Noncommercial-1.0.0",
+      "license": "MIT",
       "keywords": ["sdd", "spec-driven-development", "specs", "workflow", "education"]
     }
   ]

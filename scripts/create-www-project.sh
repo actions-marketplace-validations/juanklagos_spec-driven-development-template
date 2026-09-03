@@ -39,6 +39,13 @@ done
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+# Where ./www/<project-name> is created. Defaults to the framework root, which is
+# right in a checkout. When the framework is installed from npm its root lives
+# inside node_modules, so @juanklagos/sdd-core passes SDD_WORKSPACES_ROOT.
+WORKSPACES_ROOT="${SDD_WORKSPACES_ROOT:-$ROOT_DIR}"
+mkdir -p "$WORKSPACES_ROOT"
+WORKSPACES_ROOT="$(cd "$WORKSPACES_ROOT" && pwd)"
+
 slugify() {
   echo "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//; s/-+/-/g'
 }
@@ -49,13 +56,13 @@ if [ -z "$SLUG" ]; then
   exit 1
 fi
 
-TARGET="$ROOT_DIR/www/$SLUG"
+TARGET="$WORKSPACES_ROOT/www/$SLUG"
 if [ -e "$TARGET" ]; then
   echo "Error: target already exists: $TARGET"
   exit 1
 fi
 
-mkdir -p "$ROOT_DIR/www"
+mkdir -p "$WORKSPACES_ROOT/www"
 
 if [ "${PROFILE#--profile=}" = "full" ]; then
     if [ "$USE_SPEC_KIT" = "no" ]; then
@@ -94,6 +101,16 @@ else
   fi
 fi
 
+# The full profile installs a standalone layout (scripts at the project root);
+# every other profile installs the compact sidecar under spec/. Printing
+# ./spec/scripts/... for both meant the full profile's five suggested commands
+# all exited 127 — the script contradicted the very paths it had just created.
+if [ "${PROFILE#--profile=}" = "full" ]; then
+  SCRIPTS_PREFIX="./scripts/"
+else
+  SCRIPTS_PREFIX="./spec/scripts/"
+fi
+
 cat <<MSG
 
 ✅ Project workspace created at:
@@ -113,10 +130,10 @@ ES:
 
 Next / Siguiente:
   cd "$TARGET"
-  ./spec/scripts/new-spec.sh "first-feature" "Owner"
+  ${SCRIPTS_PREFIX}new-spec.sh "first-feature" "Owner"
   # Record consent only right before implementation starts:
-  ./spec/scripts/confirm-user-consent.sh "User approved implementation for spec 001"
-  ./spec/scripts/validate-sdd.sh . --strict
-  ./spec/scripts/check-sdd-policy.sh .
-  ./spec/scripts/check-sdd-gate.sh .
+  ${SCRIPTS_PREFIX}confirm-user-consent.sh --spec 001-<slug> "User approved implementation for spec 001-<slug>"
+  ${SCRIPTS_PREFIX}validate-sdd.sh . --strict
+  ${SCRIPTS_PREFIX}check-sdd-policy.sh .
+  ${SCRIPTS_PREFIX}check-sdd-gate.sh .
 MSG

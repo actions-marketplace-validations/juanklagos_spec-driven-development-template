@@ -1,68 +1,110 @@
-// HTTP entrypoint: thin composition of the transport's cohesive modules.
-//   workspace.ts  -> which target project we operate on
-//   events.ts     -> SSE live events (GET /api/events)
-//   api.ts        -> REST API for the SDD Builder (/api/*)
-//   static.ts     -> built builder frontend (/builder)
-//   dashboard.ts  -> read-only HTML dashboard (/dashboard)
-//   transport.ts  -> MCP Streamable HTTP sessions (/mcp)
-// All SDD logic lives in @juanklagos/sdd-core; nothing here duplicates it.
+#!/usr/bin/env node
+// HTTP entrypoint: the CLI that owns a process and runs one server in it.
+//
+// Everything about *serving* moved to http-server.ts (spec 023 R1), so that the
+// desktop shell and the tests can start, hold and close servers without
+// inheriting a CLI's opinions. What stays here is exactly what a CLI owns and a
+// library must not touch:
+//   - reading configuration from the environment
+//   - the startup banner
+//   - process-wide signal and crash handlers
+//
+// Starting this module still starts a server, because `dist/http.js` is a
+// declared bin (`sdd-mcp-http`) and `index.ts` reaches it with `await import`.
 
-import http from "node:http";
-import { createApiHandler } from "./api.js";
-import { renderDashboard } from "./dashboard.js";
-import { createEventHub } from "./events.js";
-import { serveBuilder } from "./static.js";
-import { createMcpTransportHandler } from "./transport.js";
+import {
+  DEFAULT_HTTP_PORT,
+  startSddHttpServer,
+  type SddHttpServer
+} from "./http-server.js";
+import { isLoopbackHost, resolveBindHost } from "./security.js";
 import { resolveProjectRoot } from "./workspace.js";
 
-const port = Number(process.env.SDD_MCP_HTTP_PORT ?? "3334");
-const projectRoot = resolveProjectRoot();
+/** `SDD_MCP_HTTP_PORT` wins; a malformed value falls back to the default. */
+function resolvePort(): number {
+  const raw = process.env.SDD_MCP_HTTP_PORT;
+  if (raw === undefined || raw.trim() === "") return DEFAULT_HTTP_PORT;
+  const parsed = Number(raw);
+  // 0 is meaningful ("any free port"), so the guard is >= 0, not > 0.
+  return Number.isInteger(parsed) && parsed >= 0 && parsed <= 65535 ? parsed : DEFAULT_HTTP_PORT;
+}
 
-const eventHub = createEventHub(projectRoot);
-const handleApi = createApiHandler({ projectRoot, handleEvents: eventHub.handleConnection });
-const mcpTransport = createMcpTransportHandler();
+function announce(server: SddHttpServer, requestedPort: number): void {
+  // The board first, and by name. This used to print the /mcp URL alone, so somebody
+  // following START_HERE opened a protocol endpoint and concluded it was broken.
+  const lines = [
+    `SDD Builder — el lienzo / the board:  ${server.builderUrl}`,
+    `Dashboard:                            ${server.dashboardUrl}`,
+    `MCP endpoint (para tu agente / for your agent):  ${server.mcpUrl}`
+  ];
 
-const server = http.createServer(async (req, res) => {
-  const parsedUrl = req.url ? new URL(req.url, "http://localhost") : null;
-
-  if (parsedUrl?.pathname.startsWith("/api/")) {
-    if (await handleApi(req, res, parsedUrl)) return;
-    res.writeHead(404).end("Unknown API route");
-    return;
+  // Silence about a port change would send people to a URL nobody is serving.
+  if (requestedPort !== 0 && server.port !== requestedPort) {
+    lines.unshift(
+      `Puerto ${requestedPort} ocupado; usando ${server.port}. / Port ${requestedPort} was busy; using ${server.port}.`,
+      ""
+    );
   }
 
-  if (req.method === "GET" && parsedUrl && (parsedUrl.pathname === "/builder" || parsedUrl.pathname.startsWith("/builder/"))) {
-    await serveBuilder(res, parsedUrl.pathname);
-    return;
-  }
+  console.error(lines.join("\n"));
 
-  if (req.method === "GET" && req.url && (req.url === "/dashboard" || req.url.startsWith("/dashboard?"))) {
-    try {
-      const html = await renderDashboard(projectRoot);
-      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-      res.end(html);
-    } catch (error) {
-      console.error(error);
-      if (!res.headersSent) {
-        res.writeHead(500, { "content-type": "text/plain" }).end("Dashboard error");
-      }
-    }
-    return;
+  if (!isLoopbackHost(server.host)) {
+    console.error(
+      [
+        `WARNING: bound to a non-loopback address (${server.host}). This server has NO authentication:`,
+        "anyone who can reach this port can read, create and approve specs, and run gh as you.",
+        `ADVERTENCIA: escuchando en una dirección no-loopback (${server.host}). Este servidor NO tiene autenticación:`,
+        "cualquiera que alcance este puerto puede leer, crear y aprobar specs, y ejecutar gh como tú."
+      ].join("\n")
+    );
   }
+}
 
-  if (!req.url || !req.url.startsWith("/mcp")) {
-    res.writeHead(404).end("Not Found");
-    return;
-  }
+const requestedPort = resolvePort();
 
-  await mcpTransport.handleRequest(req, res);
+// Startup is a distinct failure from a hot-path crash (spec 021, D2). If binding
+// never succeeds, say so — naming the port and the env var that changes it — and
+// exit non-zero. The generic uncaughtException handler below MUST NOT be
+// installed until we are listening, or a bind failure would be logged as
+// "server keeps running" (a lie) and the process would exit 0.
+let server: SddHttpServer;
+try {
+  server = await startSddHttpServer({
+    projectRoot: resolveProjectRoot(),
+    host: resolveBindHost(),
+    port: requestedPort
+  });
+} catch (error) {
+  const detail = error instanceof Error ? error.message : String(error);
+  console.error(
+    [
+      `sdd-mcp: could not start the HTTP server on port ${requestedPort}.`,
+      `sdd-mcp: no se pudo arrancar el servidor HTTP en el puerto ${requestedPort}.`,
+      "Set SDD_MCP_HTTP_PORT to a free port and try again. / Fija SDD_MCP_HTTP_PORT a un puerto libre y reintenta.",
+      "",
+      detail
+    ].join("\n")
+  );
+  process.exit(1);
+}
+
+announce(server, requestedPort);
+
+// Now that we are listening, "server keeps running" is true: a single malformed
+// request must never take the server down. Both handlers log and keep serving;
+// the request that caused it has already failed on its own. These are installed
+// AFTER a successful start on purpose (spec 021, T5): before listening, a
+// startup error must win, not be swallowed as a survivable hot-path crash.
+process.on("uncaughtException", (error) => {
+  console.error("[sdd-mcp] uncaught exception (server keeps running):", error);
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("[sdd-mcp] unhandled rejection (server keeps running):", reason);
 });
 
-server.listen(port, () => {
-  console.error(`SDD MCP Streamable HTTP server listening on http://127.0.0.1:${port}/mcp`);
-});
+function shutdown(): void {
+  void server.close();
+}
 
-process.on("SIGINT", () => {
-  eventHub.dispose();
-  server.close();
-});
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

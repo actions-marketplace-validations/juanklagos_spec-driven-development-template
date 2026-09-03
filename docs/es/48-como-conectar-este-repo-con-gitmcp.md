@@ -1,8 +1,14 @@
 # Cómo conectar este repositorio con GitMCP
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Cómo hacer</strong> Pasos para una tarea concreta. Da por sabido lo básico.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Propósito
 
-Esta guía explica, en lenguaje muy simple, cómo usar `GitMCP` con este repositorio.
+Cómo usar `GitMCP` con este repositorio, explicado sin dar nada por sabido.
 
 Usa esta guía cuando:
 - quieres una opción externa gratuita de MCP

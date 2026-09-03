@@ -1,8 +1,14 @@
 # Kit de lanzamiento
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Proyecto</strong> Material del repositorio: roadmap, lanzamientos y auditorías. No es documentación de producto.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Propósito
 
-Esta página guarda copy corto y reutilizable para la difusión del framework.
+Copy corto y reutilizable para anunciar el framework. Cópialo, ajústale la versión y publícalo.
 
 ## Flujo de lanzamiento
 

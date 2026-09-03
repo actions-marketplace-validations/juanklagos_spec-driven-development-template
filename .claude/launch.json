@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "builder-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "builder"],
+      "port": 5173,
+      "url": "http://localhost:5173"
+    }
+  ]
+}

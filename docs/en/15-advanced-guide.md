@@ -1,5 +1,11 @@
 # 🧭 Advanced guide (high-consistency teams)
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Tutorial</strong> A guided lesson. Follow it start to finish and you will have built something.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## 🌍 Language pair / Par de idioma
 
 - English: **15-advanced-guide.md**
@@ -91,20 +97,3 @@ Include release/governance impacts if any.
 - [Quality checklists](./21-quality-checklists-by-stage.md)
 - [Architecture decisions](./24-architecture-decisions.md)
 - [Release checklist](./09-release-checklist.md)
-
-## 💡 Quick tips
-
-- Start from a simple one-paragraph project description.
-- Ask the AI to confirm the active spec before coding.
-- Close every session with validation and a clear next step.
-
-## 📊 Visual flow
-
-```mermaid
-flowchart LR
-  A["Project idea"] --> B["Spec approved"]
-  B --> C["Plan aligned"]
-  C --> D["Tasks prioritized"]
-  D --> E["Implementation"]
-  E --> F["Validation + Logbook"]
-```

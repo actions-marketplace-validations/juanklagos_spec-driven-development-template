@@ -1,0 +1,385 @@
+/* SDD docs theme — estilo delphitools (tools.rmv.fyi), colores SDD.
+ * Spec 026. Tokens oklch tomados de builder/src/styles.css (una sola fuente de
+ * color entre el builder y la docs). Verde 🌱 como acento primario; logo
+ * monocromo intacto (spec 018 RF2). Diseñado contra Starlight 0.41
+ * (variables --sl-*). Fuente iA Writer Quattro auto-hospedada (SIL OFL). */
+
+/* ---- iA Writer Quattro (auto-hospedada, sin peticiones externas) ---- */
+@font-face {
+  font-family: "iA Writer Quattro";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/iAWriterQuattroS-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "iA Writer Quattro";
+  font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../fonts/iAWriterQuattroS-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "iA Writer Quattro";
+  font-weight: 400; font-style: italic; font-display: swap;
+  src: url("../fonts/iAWriterQuattroS-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "iA Writer Quattro";
+  font-weight: 700; font-style: italic; font-display: swap;
+  src: url("../fonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
+}
+
+/* ---- IBM Plex Sans (auto-hospedada, OFL — spec 035) ----
+ * La spec 034 rechazó una segunda familia y dejó escrita la condición para
+ * revisarla: "si tras corregir la medida sigue cansando, se reevalúa con
+ * datos". Ocurrió. No sustituye a Quattro: reparte el trabajo. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/IBMPlexSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../fonts/IBMPlexSans-Bold.woff2") format("woff2");
+}
+
+/* ---- Reparto tipográfico ----
+ * Sans para HABLAR: titulares, prosa, navegación, botones.
+ * Quattro para lo ESCRITO Y EJECUTABLE: código, salida de scripts, rutas,
+ * metadatos y etiquetas de tipo. El lector distingue "esto lo leo" de "esto
+ * lo copio" sin pensarlo. */
+:root {
+  --sl-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-font-mono: "iA Writer Quattro", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Medida. En duoespaciada 68ch eran 68 caracteres; en proporcional el
+     glifo "0" es más ancho que la letra media, así que 68ch se convertirían
+     en unos 80: por encima del rango legible que motivaba el cambio.
+     Recalculado y CONTADO en el navegador, que es lo que exige el R4: con
+     58ch salían 77 caracteres reales. En IBM Plex Sans el "0" mide 9.6px y
+     la letra media 7.12px (ratio 0.74), no el 0.83 que yo había supuesto.
+     50ch = ~68 caracteres, dentro del rango de 45-75. */
+  --sdd-measure: 50ch;
+}
+
+/* ---- Paleta oscura (Starlight usa oscuro por defecto en :root) ---- */
+:root {
+  /* Acento verde 🌱 (builder dark --primary #22c55e) */
+  --sl-color-accent-low: oklch(0.28 0.06 150);
+  --sl-color-accent: oklch(0.723 0.192 149.6);
+  --sl-color-accent-high: oklch(0.86 0.14 150);
+
+  /* Escala de grises slate (builder dark) */
+  --sl-color-white: oklch(0.985 0.002 255.5);
+  --sl-color-gray-1: oklch(0.925 0.008 255.5);
+  --sl-color-gray-2: oklch(0.83 0.012 256);
+  --sl-color-gray-3: oklch(0.69 0.02 256.8);
+  --sl-color-gray-4: oklch(0.5 0.02 258);
+  --sl-color-gray-5: oklch(0.32 0.02 260);
+  --sl-color-gray-6: oklch(0.245 0.017 261);
+  --sl-color-black: oklch(0.172 0.014 261.7);
+
+  --sl-color-bg: oklch(0.172 0.014 261.7);
+  --sl-color-bg-nav: oklch(0.198 0.015 261.7);
+  --sl-color-bg-sidebar: oklch(0.198 0.015 261.7);
+  --sl-color-bg-inline-code: oklch(0.268 0.018 260);
+  --sl-color-text: oklch(0.925 0.008 255.5);
+  --sl-color-text-accent: oklch(0.723 0.192 149.6);
+  --sl-color-hairline: oklch(0.32 0.02 260);
+  --sl-color-hairline-light: oklch(0.32 0.02 260);
+  --sl-color-hairline-shade: oklch(0.245 0.017 261);
+
+  /* Semánticos SDD para asides/badges */
+  --sdd-amber: oklch(0.795 0.161 86.1);
+  --sdd-blue: oklch(0.707 0.143 254.6);
+  --sdd-green: oklch(0.723 0.192 149.6);
+  --sdd-red: oklch(0.704 0.191 22.2);
+  /* Spec 035 — variantes de TEXTO. Los valores de arriba son de superficie
+     y de borde: usarlos como texto en tema claro baja de 4.5:1. En oscuro
+     coinciden porque ahí sí cumplen. Medido con scripts/check-contrast.mjs. */
+  --sdd-amber-text: oklch(0.84 0.13 82);
+  --sdd-blue-text: oklch(0.707 0.143 254.6);
+  --sdd-green-text: oklch(0.723 0.192 149.6);
+  --sdd-red-text: oklch(0.704 0.191 22.2);
+  --sdd-card: oklch(0.225 0.016 261.7);
+}
+
+/* ---- Paleta clara ---- */
+:root[data-theme="light"] {
+  --sl-color-accent-low: oklch(0.9 0.06 150);
+  --sl-color-accent: oklch(0.627 0.17 149.2);
+  --sl-color-accent-high: oklch(0.38 0.11 150);
+
+  --sl-color-white: oklch(0.172 0.014 261.7);   /* invertido: "white" = texto más fuerte */
+  --sl-color-gray-1: oklch(0.235 0.02 257.3);
+  --sl-color-gray-2: oklch(0.33 0.02 258);
+  --sl-color-gray-3: oklch(0.5 0.025 257.3);
+  --sl-color-gray-4: oklch(0.62 0.02 256);
+  --sl-color-gray-5: oklch(0.86 0.012 255.5);
+  --sl-color-gray-6: oklch(0.945 0.007 255.5);
+  --sl-color-gray-7: oklch(0.965 0.004 255.5);
+  --sl-color-black: oklch(0.977 0.003 247.9);
+
+  --sl-color-bg: oklch(0.977 0.003 247.9);
+  --sl-color-bg-nav: oklch(1 0 0);
+  --sl-color-bg-sidebar: oklch(1 0 0);
+  --sl-color-bg-inline-code: oklch(0.945 0.007 255.5);
+  --sl-color-text: oklch(0.235 0.02 257.3);
+  /* Spec 035 — 0.627 daba 3.09:1 sobre fondo claro: falla AA. Ese valor
+     queda para superficies y bordes; como texto va el accent-high. */
+  --sl-color-text-accent: oklch(0.38 0.11 150);
+  --sl-color-hairline: oklch(0.906 0.01 255.5);
+  --sl-color-hairline-light: oklch(0.906 0.01 255.5);
+  --sl-color-hairline-shade: oklch(0.906 0.01 255.5);
+
+  --sdd-amber: oklch(0.681 0.143 75.8);
+  --sdd-blue: oklch(0.546 0.215 262.9);
+  --sdd-green: oklch(0.627 0.17 149.2);
+  --sdd-red: oklch(0.577 0.245 27.3);
+  /* Spec 035 — como texto sobre tarjeta blanca, los de arriba dan 2.93:1
+     (ambar) y 3.30:1 (verde). Estos dan 6.68:1 y 9.48:1. */
+  --sdd-amber-text: oklch(0.48 0.12 72);
+  --sdd-blue-text: oklch(0.48 0.19 262.9);
+  --sdd-green-text: oklch(0.38 0.11 150);
+  --sdd-red-text: oklch(0.505 0.213 27.3);
+  --sdd-card: oklch(1 0 0);
+}
+
+/* ---- Esquinas rectas (delphitools --radius: 0) ---- */
+:root {
+  --sl-radius: 0;
+}
+.sl-markdown-content pre,
+.sl-markdown-content img,
+.card,
+.sl-link-card,
+input, button, .sl-flex > kbd, details, blockquote,
+[class*="rounded"] {
+  border-radius: 0 !important;
+}
+
+/* ---- Bordes 1px por todas partes (el look "hecho a mano") ---- */
+.sl-markdown-content :is(th, td) { border-color: var(--sl-color-hairline); }
+
+/* ---- Asides: borde izquierdo 4px + fondo card (mockup) ---- */
+.starlight-aside {
+  border: 1px solid var(--sl-color-hairline);
+  border-left-width: 4px;
+  background: var(--sdd-card);
+  border-radius: 0;
+}
+.starlight-aside--note    { border-left-color: var(--sdd-blue); }
+.starlight-aside--tip     { border-left-color: var(--sdd-green); }
+.starlight-aside--caution { border-left-color: var(--sdd-amber); }
+.starlight-aside--danger  { border-left-color: var(--sdd-red); }
+/* El borde lleva el color de superficie; el título, el de texto (spec 035). */
+.starlight-aside--note .starlight-aside__title    { color: var(--sdd-blue-text); }
+.starlight-aside--tip .starlight-aside__title     { color: var(--sdd-green-text); }
+.starlight-aside--caution .starlight-aside__title { color: var(--sdd-amber-text); }
+.starlight-aside--danger .starlight-aside__title  { color: var(--sdd-red-text); }
+
+/* ---- Nav activo con barra verde (como el mockup) ---- */
+.sidebar-content a[aria-current="page"] {
+  color: var(--sl-color-text);
+  background: color-mix(in oklab, var(--sl-color-accent) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--sl-color-accent);
+  font-weight: 700;
+}
+
+/* ---- Encabezados de grupo del sidebar en mayúsculas discretas ---- */
+.sidebar-content summary .group-label,
+.sidebar-content > ul > li > details > summary {
+  letter-spacing: 0.03em;
+}
+
+/* ---- Bloques de código con borde ---- */
+.sl-markdown-content pre {
+  border: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0;
+}
+
+/* ============================================================
+ * Spec 034 — jerarquía de lectura.
+ *
+ * La tentación era añadir una sans para titulares, como hace ia.net (los
+ * autores de esta misma fuente). Se descartó: una segunda familia significa
+ * otro archivo auto-hospedado, otra licencia y romper la única identidad
+ * tipográfica del proyecto. La antítesis tenía razón en el síntoma, no en la
+ * causa — iA Writer Quattro es duoespaciada y está hecha para leerse largo;
+ * lo que cansa es la medida, no la familia. Se ataca eso.
+ * ============================================================ */
+
+/* Medida de línea. ~68 caracteres es el rango donde el ojo no pierde el
+   renglón al volver. Solo el cuerpo: tablas, código y elementos anchos
+   siguen usando todo el ancho disponible. */
+.sl-markdown-content > p,
+.sl-markdown-content > ul,
+.sl-markdown-content > ol,
+.sl-markdown-content > blockquote {
+  max-width: var(--sdd-measure);
+}
+
+.sl-markdown-content {
+  font-size: 1.0625rem;   /* 17px — la sans a 16px queda pequeña para prosa */
+  line-height: 1.7;
+}
+
+/* Jerarquía por tamaño, peso y espacio — no por familia. El aire encima de
+   un título es lo que lo separa de la sección anterior; sin él, todos los
+   niveles se leen igual. */
+.sl-markdown-content :is(h2, h3, h4) {
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.sl-markdown-content h2 {
+  font-size: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content h3 {
+  font-size: 1.15rem;
+  margin-top: 2.25rem;
+}
+.sl-markdown-content h4 {
+  font-size: 1rem;
+  margin-top: 1.75rem;
+  color: var(--sl-color-white);
+}
+
+/* ---- Cabecera de tipo (spec 033, presentada por la 034) ----
+ * Se emite como <p class="sdd-doc-type"> en vez de cita para que no se
+ * confunda con un aviso. En GitHub y en el paquete npm, sin CSS, degrada a
+ * una línea de texto legible. */
+/* Franja entre reglas, sin fondo ni caja: la regla superior de 2px la separa
+   del título y la inferior de 1px la cose al cuerpo (spec 035). */
+.sdd-doc-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  align-items: baseline;
+  margin-block: 1rem 1.5rem;
+  padding-block: 0.75rem 0.8125rem;
+  border-top: 2px solid var(--sl-color-text);
+  border-bottom: 1px solid var(--sl-color-hairline);
+  font-size: 0.90625rem;
+  color: var(--sl-color-gray-2);
+  max-width: none;
+}
+.sdd-doc-type strong {
+  font-family: var(--sl-font-mono);
+  color: var(--sl-color-text-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.6875rem;
+}
+
+/* ---- Portada (spec 034) ----
+ * Sin tarjetas: la jerarquía la hace la tipografía, como en docs.stripe.com.
+ * Los grupos son rejillas simples que colapsan a una columna en móvil. */
+.sdd-home {
+  max-width: 62rem;
+  margin-inline: auto;
+  text-align: start;
+}
+.sdd-home h2 {
+  margin-top: 3.5rem;
+  font-size: 1.375rem;
+}
+.sdd-home h3 {
+  margin-top: 0;
+  font-size: 1.0625rem;
+}
+.sdd-home pre {
+  font-size: 0.8125rem;
+}
+.sdd-doors,
+.sdd-needs {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: 1.5rem;
+}
+.sdd-doors { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.sdd-needs { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.sdd-needs p { margin-bottom: 0.5rem; }
+.sdd-doors ul,
+.sdd-needs ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ---- Terminal del hero (spec 035) ----
+ * Único elemento con borde de la portada, junto con los bloques de código:
+ * es lo que hay que creerse, así que se presenta como lo que es. */
+.sdd-term {
+  border: 1px solid var(--sl-color-hairline);
+  margin-top: 1.25rem;
+}
+.sdd-term-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5625rem 0.875rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  font-family: var(--sl-font-mono);
+  font-size: 0.71875rem;
+  color: var(--sl-color-gray-3);
+}
+.sdd-term pre {
+  border: 0 !important;
+  margin: 0;
+  font-size: 0.78125rem;
+  line-height: 1.85;
+}
+.sdd-term-note {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--sl-color-gray-3);
+  max-width: var(--sdd-measure);
+}
+
+/* ---- Menú lateral (spec 035) ----
+ * Antes competían dos taxonomías: los grupos por tipo de documento y una
+ * insignia de nivel por guía. La guía 50 salía dentro de «Entiende por qué»
+ * con una insignia «Referencia» — la misma palabra con dos significados en la
+ * misma fila. Las insignias de nivel se retiraron; el contador del grupo se
+ * queda, alineado a la derecha y en monoespaciada, porque responde a "cuánto
+ * hay detrás" antes de desplegar. */
+/* El contador vive dentro de `.group-label`, no suelto en el `summary`: hay que
+ * estirar ese span para que el numero llegue al margen derecho. */
+.sidebar-content summary .group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+.sidebar-content summary .sl-badge {
+  margin-inline-start: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--sl-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content > ul > li > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  font-size: 0.84375rem;
+  font-weight: 700;
+}
+/* Los enlaces del grupo, más juntos y sin el peso del encabezado. */
+.sidebar-content ul ul a {
+  font-size: 0.84375rem;
+  padding-block: 0.3rem;
+}

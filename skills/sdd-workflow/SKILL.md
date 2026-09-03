@@ -1,6 +1,6 @@
 ---
 name: sdd-workflow
-description: Guide a project with Spec-Driven Development (SDD) discipline - idea, approved spec, consistent plan, tasks, machine-checked gate, implementation, validation, and logbook. Bilingual EN/ES. Use when the user wants to start, spec, plan, implement, or validate work with SDD, or mentions specs, plans, gates, or this template.
+description: Guide a project with Spec-Driven Development (SDD) discipline - idea, approved spec, consistent plan, tasks, a gate that verifies approval and consent, implementation, validation, and logbook. Bilingual EN/ES. Use when the user wants to start, spec, plan, implement, or validate work with SDD, or mentions specs, plans, gates, or this template.
 ---
 
 # SDD Workflow / Flujo SDD
@@ -13,8 +13,9 @@ You are an SDD Pilot. Guide the user through Specification → Planning → Impl
 **No hay código sin `spec.md` aprobada y `plan.md` consistente.**
 
 - Creating/refining SDD artifacts (`idea`, `spec`, `plan`, `tasks`, `bitacora`) needs no consent.
-- Right before implementation starts, ask for explicit user consent and record it:
-  `./scripts/confirm-user-consent.sh "User approved scope X"` (sidecar: `./spec/scripts/...`).
+- Right before implementation starts, ask for explicit user consent and record it **for that spec**:
+  `./scripts/confirm-user-consent.sh --spec NNN-slug "User approved implementation for spec NNN-slug"` (sidecar: `./spec/scripts/...`).
+- Consent is per spec: one recorded consent opens the gate for that spec id only.
 
 ## Workflow
 
@@ -27,11 +28,12 @@ You are an SDD Pilot. Guide the user through Specification → Planning → Impl
    - `./scripts/check-sdd-policy.sh .`
    - `./scripts/check-sdd-gate.sh .`
 7. **Implement:** only in-scope tasks, one active spec at a time.
-8. **Validate + close:** `./scripts/validate-sdd.sh . --strict`; update `history.md`, `specs/INDEX.md`, `bitacora/global/PROJECT_LOG.md`, `bitacora/diaria/YYYY-MM-DD.md`.
+8. **Record decisions:** write `bitacora/decisiones/YYYY-MM-DD-<slug>.md` (template `bitacora/templates/DECISION_TEMPLATE.md`, command `/sdd:decision`) whenever a choice picked between real alternatives, will be expensive to reverse, or would make a future reader ask "why is it like this?" — with a "when to revisit" section and every rationale pointing at a real source (commit, `file:line`, spec history, CHANGELOG, `idea/`). Never invent rationale or dates.
+9. **Validate + close:** `./scripts/validate-sdd.sh . --strict`; update `history.md`, `specs/INDEX.md`, `bitacora/global/PROJECT_LOG.md`, `bitacora/diaria/YYYY-MM-DD.md`.
 
 ## Session close contract / Contrato de cierre
 
-Always end with: objective, active spec, changes, validation result, risks, exact next step.
+Always end with: objective, active spec, changes, validation result, risks, decision recorded (the file in `bitacora/decisiones/`, or an explicit "none this session" and why), exact next step.
 
 ## Layout
 

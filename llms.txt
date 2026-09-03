@@ -1,6 +1,6 @@
 # Spec-Driven Development Template
 
-> Bilingual (EN/ES) template to learn Spec-Driven Development and apply it to real projects with AI agents. GitHub Spec Kit is the base workflow; this repo adds starter structure, a machine-checked gate (no code before approved spec and consistent plan), agent rules, a local MCP server, and a compact spec/ sidecar for existing codebases.
+> Bilingual (EN/ES) template to learn Spec-Driven Development and apply it to real projects with AI agents. GitHub Spec Kit is the base workflow; this repo adds starter structure, a gate that verifies spec approval, plan consistency and recorded consent, and states its own scope on every run, agent rules, a local MCP server, and a compact spec/ sidecar for existing codebases.
 
 Key rules for agents: read AGENTS.md and template-context/core-instructions/AGENT_OPERATING_SYSTEM.md first. Validation: ./scripts/validate-sdd.sh . --strict, ./scripts/check-sdd-policy.sh ., ./scripts/check-sdd-gate.sh .
 
@@ -16,7 +16,7 @@ Key rules for agents: read AGENTS.md and template-context/core-instructions/AGEN
 
 - [Introduction](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/00-introduction.md)
 - [Detailed structure](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/01-structure.md)
-- [🧭 Workflow](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/02-workflow.md)
+- [Workflow](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/02-workflow.md)
 - [How to use with any Artificial Intelligence tool](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/03-how-to-use-with-any-ai.md)
 - [Glossary](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/04-glossary.md)
 - [Frequently asked questions](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/05-faq.md)
@@ -66,6 +66,9 @@ Key rules for agents: read AGENTS.md and template-context/core-instructions/AGEN
 - [Spec Sidecar Prompts](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/49-spec-sidecar-prompts.md)
 - [SDD in 2026: State of the Art and How This Template Compares](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/50-sdd-state-of-the-art-2026.md)
 - [🎨 SDD Builder: build your specs visually](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/51-sdd-builder-visual-guide.md)
+- [Upgrade guide](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/52-upgrade-guide.md)
+- [How the documentation in this project is written](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/53-writing-style.md)
+- [Builder reference](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/en/54-builder-reference.md)
 
 ## Docs (Español)
 
@@ -121,6 +124,9 @@ Key rules for agents: read AGENTS.md and template-context/core-instructions/AGEN
 - [Prompts para sidecar `spec/`](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/49-prompts-sidecar-spec.md)
 - [SDD en 2026: estado del arte y cómo se compara este template](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/50-estado-del-arte-sdd-2026.md)
 - [🎨 SDD Builder: construye tus specs visualmente](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/51-guia-visual-sdd-builder.md)
+- [Guía de actualización](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/52-guia-de-actualizacion.md)
+- [Cómo se escribe la documentación de este proyecto](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/53-estilo-de-escritura.md)
+- [Referencia del builder](https://github.com/juanklagos/spec-driven-development-template/blob/main/docs/es/54-referencia-del-builder.md)
 
 ## Optional
 

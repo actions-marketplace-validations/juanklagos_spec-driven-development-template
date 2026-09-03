@@ -1,5 +1,11 @@
 # Versioning Strategy
 
+<!-- sdd:doc-type:start -->
+
+<p class="sdd-doc-type"><strong>Reference</strong> Facts to consult while you work. Not meant to be read end to end.</p>
+
+<!-- sdd:doc-type:end -->
+
 ## Purpose
 
 This document defines how versioning should work across the framework and its internal packages.
@@ -18,9 +24,9 @@ flowchart LR
 - `@juanklagos/sdd-core` and `@juanklagos/sdd-mcp` should stay aligned with the repository minor release
 
 Current alignment:
-- framework: `1.6.1`
-- `@juanklagos/sdd-core`: `1.6.1`
-- `@juanklagos/sdd-mcp`: `1.6.1`
+- framework: `2.6.0`
+- `@juanklagos/sdd-core`: `2.6.0`
+- `@juanklagos/sdd-mcp`: `2.6.0`
 
 ## Practical release policy
 
@@ -51,6 +57,6 @@ Use major releases for:
 
 ## Package rule
 
-- internal packages remain `private` until there is a deliberate package publishing workflow
-- while private, keep versions aligned with the framework release to avoid confusion
-- if packages become public later, keep semver but publish changelogs per package
+- the packages are published on npm: `@juanklagos/sdd-core`, `@juanklagos/sdd-mcp` and `@juanklagos/create-sdd-project`
+- their versions track the framework release (one number for the whole repository), so `npx @juanklagos/create-sdd-project` always matches the documented workflow
+- keep semver and record every package-visible change in the repository `CHANGELOG.md`
